@@ -246,3 +246,16 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 }, 5 );
+
+/* Nella pagina del singolo articolo la foto in evidenza si ingrandisce al clic come le altre immagini:
+   la si rende come blocco immagine, così usa il lightbox di WordPress (theme.json, core/image). */
+add_filter( 'render_block_core/post-featured-image', function ( $html, $block, $instance ) {
+	$pid = $instance->context['postId'] ?? 0;
+	if ( ! is_singular( 'post' ) || (int) $pid !== get_queried_object_id() || ! has_post_thumbnail( $pid ) || '' === $html ) {
+		return $html;
+	}
+	$id    = get_post_thumbnail_id( $pid );
+	$attrs = [ 'id' => $id, 'sizeSlug' => 'large', 'linkDestination' => 'none', 'align' => 'wide', 'lightbox' => [ 'enabled' => true ], 'style' => [ 'border' => [ 'radius' => '6px' ] ] ];
+	$img   = '<img src="' . esc_url( wp_get_attachment_image_url( $id, 'large' ) ) . '" alt="' . esc_attr( get_post_meta( $id, '_wp_attachment_image_alt', true ) ) . '" class="wp-image-' . $id . ' has-custom-border" style="border-radius:6px"/>';
+	return do_blocks( '<!-- wp:image ' . wp_json_encode( $attrs ) . ' --><figure class="wp-block-image alignwide size-large has-custom-border">' . $img . '</figure><!-- /wp:image -->' );
+}, 10, 3 );

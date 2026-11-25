@@ -166,7 +166,7 @@ write('officina',
         'principali case, tra cui Aprilia, BMW, Ducati, Honda, Kawasaki, MV Agusta, Piaggio, Peugeot, Suzuki, '
         'Triumph, Vespa e Yamaha.'),
       h2('Servizi specialistici', big=False),
-      grid([card('sospensioni-moto', 1388, 'Sospensioni', 'Revisione e taratura di forcelle e mono, assetto su misura per strada e pista.'),
+      grid([card('sospensioni-moto', 1567, 'Sospensioni', 'Revisione e taratura di forcelle e mono, assetto su misura per strada e pista.'),
             card('preparazioni-motori', 1365, 'Preparazione motori', 'Elaborazioni Stock e Superbike e lavorazioni CNC.'),
             card('banco-prova-dynojet', 1624, 'Banco prova Dynojet', 'Potenza e coppia reali, carburazioni e mappature.'),
             card('centraline-moto', 1611, 'Centraline e mappature', 'Centraline aggiuntive, racing e originali.'),

@@ -97,7 +97,7 @@ function fm_card( $slug, $old_img, $title, $text ) {
 	$url = home_url( '/' . $slug . '/' );
 	return '<!-- wp:group {"className":"fm-card","style":{"border":{"radius":"6px"},"spacing":{"blockGap":"0"}},"backgroundColor":"base","layout":{"type":"default"}} -->' . "\n"
 		. '<div class="wp-block-group fm-card has-base-background-color has-background" style="border-radius:6px">' . "\n"
-		. fm_img_block( $id, 'large', '' ) . "\n"
+		. fm_img_block( $id, 'large', '', [ 'attrs' => [ 'lightbox' => [ 'enabled' => false ] ] ] ) . "\n"   // la card è un link: niente ingrandimento
 		. '<!-- wp:group {"style":{"spacing":{"padding":{"top":"1.3rem","bottom":"1.6rem","left":"1.5rem","right":"1.5rem"},"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->' . "\n"
 		. '<div class="wp-block-group" style="padding-top:1.3rem;padding-right:1.5rem;padding-bottom:1.6rem;padding-left:1.5rem">' . "\n"
 		. '<!-- wp:heading {"level":3} -->' . "\n" . '<h3 class="wp-block-heading"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h3>' . "\n<!-- /wp:heading -->\n"
@@ -124,7 +124,7 @@ function fm_render( $html ) {
 			case 'img':
 				return fm_img_block( fm_new_id( $parts[0] ), $parts[1] ?? 'large', $parts[2] ?? null, [ 'attrs' => [ 'style' => [ 'border' => [ 'radius' => '6px' ] ] ] ] );
 			case 'brand':   // {{brand:file|alt}}: logo da theme/fullmoto/assets/, importato nella libreria media
-				return fm_img_block( fm_brand_asset( 'brand-' . $parts[0], $parts[0], $parts[1] ?? '' ), 'full', $parts[1] ?? null );
+				return fm_img_block( fm_brand_asset( 'brand-' . $parts[0], $parts[0], $parts[1] ?? '' ), 'full', $parts[1] ?? null, [ 'attrs' => [ 'lightbox' => [ 'enabled' => false ] ] ] );
 			case 'file':
 				$id  = fm_new_id( $parts[0] );
 				$url = wp_get_attachment_url( $id );

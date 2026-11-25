@@ -3,6 +3,7 @@
 	"version": 3,
 	"settings": {
 		"appearanceTools": true,
+		"blocks": { "core/image": { "lightbox": { "enabled": true, "allowEditing": true } } },
 		"color": {
 			"defaultPalette": false,
 			"defaultGradients": false,
