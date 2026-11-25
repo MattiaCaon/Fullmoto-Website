@@ -4,7 +4,8 @@
 Uso:  python3 -I tools/genera-contenuti.py   (dalla cartella del progetto)
 Poi:  docker compose run --rm wpcli eval-file /tools/build-site.php
 
-Pagine generate qui: home, moto-nuove, officina, banco-prova-dynojet, chi-siamo, squadra-corse.
+Pagine generate qui: home, moto-nuove, officina, banco-prova-dynojet, chi-siamo.
+Le pagine sulla squadra corse (palmarès, collaborazioni, galleria racing) stanno sul sito della squadra.
 Le altre pagine in tools/content/pages/ sono scritte a mano.
 I dati da confermare prima della messa online sono marcati con verify() (evidenziati in giallo).
 """
@@ -89,26 +90,6 @@ STORIA_AZIENDA = [
     ('2026', 'La squadra debutta nella Moto4 European Cup'),
 ]
 
-SQUADRA_RISULTATI = [
-    ('2026', 'Fullmoto AC Racing Junior Team: vittorie nel campionato spagnolo ESBK Moto4 con Alessio Arnold e Sebastiano Dossena, debutto nella <strong>Moto4 European Cup</strong>'),
-    ('2025', '<strong>ESBK Talent: vicecampioni</strong> con Alessio Arnold e cinque vittorie'),
-    ('2024', 'Debutto nella Moto4 del campionato spagnolo ESBK, con Rotek'),
-    ('2023', 'CIV Junior: Tomàs Turetta terzo nella categoria 160'),
-    ('2022', '<strong>CIV Junior: tre titoli italiani piloti su tre</strong> (Ohvale GP-2 190, Aprilia SP1 e SP2) e due titoli team'),
-    ('2021', 'CIV Junior: vicecampioni Aprilia SP1 e MiniGP 50'),
-    ('2020', '<strong>CIV Junior MiniGP 50: campioni italiani</strong> piloti con Giulio Pugliese e team'),
-    ('2019', 'CIV Premoto3 con Davide Conte e Andrea Giombini · Supersport 600 con Ferruccio Lamborghini'),
-    ('2018', '<strong>CIV Premoto3: campioni italiani</strong> piloti con Alessandro Morosi e team · Corrado Caon miglior responsabile tecnico del CIV'),
-    ('2017', 'CIV Supersport 600 con il pluricampione italiano Massimo Roccoli'),
-    ('2016', '<strong>CIV Ohvale GP-0 110: campione italiano</strong> Alessandro Morosi · MES 600 con Manuel Perseghin'),
-    ('2014–2015', 'Mondiale Supersport con Alex Baldolini'),
-    ('2013', 'Mondiale Supersport con ParkinGO MV Agusta Corse, Roberto Rolfo e Christian Iddon'),
-    ('2011–2012', 'Forward Racing Junior Team con Franco Morbidelli e Luca Vitali · CIV Stock 600'),
-    ('2010', 'Motomondiale Moto2 con Ferruccio Lamborghini'),
-    ('2009', 'CIV Stock 600 con Ferruccio Lamborghini, due volte secondo · Europeo Superstock 600'),
-    ('2007–2008', 'Nasce Prorace Squadra Corse · CIV Superstock 1000 con Francesco Ciacci'),
-    ('1999–2006', 'Mondiale Supersport, trofei nazionali e CIV con BYRT Racing'),
-]
 
 DYNO_SPECS = [stat('250i', 'Banco Dynojet 250i CE a rulli'),
               stat('2006', 'Sala prove insonorizzata dal 2006'),
@@ -117,7 +98,7 @@ DYNO_SPECS = [stat('250i', 'Banco Dynojet 250i CE a rulli'),
 
 # --------------------------------------------------------------------------- moto nuove
 brand_fantic = '\n'.join([
-    '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n{{img:1407|medium|Logo Fantic Motor}}\n</div>\n<!-- /wp:group -->',
+    '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n{{brand:logo-fantic.png|Logo Fantic Motor}}\n</div>\n<!-- /wp:group -->',
     h2('Fantic', big=False),
     p('<strong>Concessionari ufficiali dal 2007.</strong> Fantic è un marchio italiano nato nel 1968, conosciuto per '
       'le moto da fuoristrada e per le scrambler Caballero. Da noi trovi la gamma stradale e le cilindrate per chi '
@@ -127,8 +108,7 @@ brand_fantic = '\n'.join([
 ])
 brand_qj = '\n'.join([
     '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n'
-    '<!-- wp:paragraph {"style":{"typography":{"fontWeight":"800","fontStyle":"italic","letterSpacing":"0.02em"}},"fontSize":"xx-large"} -->\n'
-    '<p class="has-xx-large-font-size" style="font-style:italic;font-weight:800;letter-spacing:0.02em">QJMOTOR</p>\n<!-- /wp:paragraph -->\n'
+    '{{brand:logo-qjmotor.png|Logo QJMotor}}\n'
     '</div>\n<!-- /wp:group -->',
     h2('QJMotor', big=False),
     p('<strong>Concessionari ufficiali dal 2024.</strong> QJMotor è il marchio del gruppo Qianjiang, lo stesso di '
@@ -241,7 +221,7 @@ write('chi-siamo',
            '{{img:1764|large|La sede Fullmoto in via Boscaccio 2 a Cassano Magnago}}', wide=True),
       band(cols('\n'.join([eyebrow('Dal 1997 a oggi'), h2('Le tappe di Fullmoto', big=False),
                            p('Una concessionaria e officina cresciuta insieme alle corse: le date che ci hanno portato fin qui.'),
-                           btns(btn('/squadra-corse/', 'La squadra corse', outline=True))]),
+                           btns(btn(SISTER + 'storia/', 'La storia della squadra', outline=True))]),
                 timeline(STORIA_AZIENDA), center=False), 'accent-3'),
       cols('{{img:2357|large|Nello showroom Fullmoto}}',
            '\n'.join([
@@ -264,50 +244,6 @@ write('chi-siamo',
       '{{gallery:ids=1379,1766,1765,2287,1578,2360,2359,1380,1579,1381,2358,2289|cols=4}}',
       SPACER, CTA)
 
-# --------------------------------------------------------------------------- squadra corse
-banner = '''<!-- wp:group {"align":"wide","style":{"border":{"radius":"6px"},"spacing":{"padding":{"top":"1.6rem","bottom":"1.6rem","left":"1.8rem","right":"1.8rem"}},"elements":{"heading":{"color":{"text":"var:preset|color|base"}}}},"backgroundColor":"accent-1","textColor":"base","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group alignwide has-base-color has-accent-1-background-color has-text-color has-background" style="border-radius:6px;padding-top:1.6rem;padding-right:1.8rem;padding-bottom:1.6rem;padding-left:1.8rem">
-<!-- wp:group {"style":{"spacing":{"blockGap":"0.3rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:heading {"level":2,"fontSize":"large"} -->
-<h2 class="wp-block-heading has-large-font-size">La squadra ha un sito tutto suo</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Piloti, stagioni, news, foto e partner di Fullmoto Squadra Corse.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"backgroundColor":"base","textColor":"accent-1"} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-accent-1-color has-base-background-color has-text-color has-background wp-element-button" href="https://fm-sister.invalid/">Vai al sito della squadra</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-</div>
-<!-- /wp:group -->'''
-
-write('squadra-corse',
-      banner,
-      lead('Le corse sono il nostro banco di prova. Dal 1999 Corrado Caon segue piloti e team nel Campionato Italiano '
-           'Velocità, nell’Europeo e nei mondiali Moto2 e Supersport; dal 2016 lo fa con Fullmoto Squadra Corse, che '
-           'fa crescere i giovani piloti dal CIV Junior fino al campionato spagnolo e alla Moto4 European Cup.'),
-      p('Quello che impariamo in pista – metodo di lavoro, messa a punto, affidabilità sotto pressione – è lo stesso '
-        'che mettiamo nella moto di ogni cliente.'),
-      '{{img26:misano-5836|full|Fullmoto Squadra Corse al completo a Misano, ottobre 2026}}',
-      grid([stat('6', 'Titoli italiani piloti, dal 2016 al 2022'),
-            stat('4', 'Titoli italiani team'),
-            stat('2°', 'ESBK Talent 2025 con Alessio Arnold')], n=3, wide=True, minw='14rem'),
-      h2('Palmarès', big=False),
-      timeline(SQUADRA_RISULTATI),
-      SPACER,
-      h2('Scopri di più', big=False),
-      grid([card('collaborazioni-racing', 1586, 'Collaborazioni racing', 'Campionati, team, piloti e moto dal 1999 a oggi.'),
-            card('galleria-racing', 23857, 'Galleria racing', 'Box, griglie di partenza e podi.'),
-            card('galleria-clienti-privati', 1658, 'I nostri clienti in pista', 'Le moto preparate da noi, in circuito.'),
-            card('dicono-di-noi', 1642, 'Rassegna stampa', 'Articoli e servizi su Fullmoto.')],
-           n=4, wide=True, minw='14rem'),
-      btns(btn(SISTER + 'news/', 'Le news della squadra'), btn(SISTER + 'piloti/', 'I piloti 2026', outline=True)),
-      SPACER, CTA)
-
 # --------------------------------------------------------------------------- home
 with open(os.path.join(HERE, 'content', 'home.tpl.html')) as f:
     home = f.read()
@@ -327,14 +263,13 @@ def section(start_marker, end_marker, new, back=None):
 marche = band('\n'.join([
     eyebrow('Concessionaria'), h2('Fantic e QJMotor, nuovo e usato'),
     cols('\n'.join([
-        '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n{{img:1407|medium|Logo Fantic Motor}}\n</div>\n<!-- /wp:group -->',
+        '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n{{brand:logo-fantic.png|Logo Fantic Motor}}\n</div>\n<!-- /wp:group -->',
         h3('Fantic, dal 2007'),
         p('Il marchio italiano delle Caballero, delle motard e delle enduro: dalle 50 e 125 per chi comincia alle '
           'scrambler 500 e 700.')]),
          '\n'.join([
         '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n'
-        '<!-- wp:paragraph {"style":{"typography":{"fontWeight":"800","fontStyle":"italic","letterSpacing":"0.02em"}},"fontSize":"xx-large"} -->\n'
-        '<p class="has-xx-large-font-size" style="font-style:italic;font-weight:800;letter-spacing:0.02em">QJMOTOR</p>\n<!-- /wp:paragraph -->\n</div>\n<!-- /wp:group -->',
+        '{{brand:logo-qjmotor.png|Logo QJMotor}}\n</div>\n<!-- /wp:group -->',
         h3('QJMotor, dal 2024'),
         p('Il marchio del gruppo Qianjiang, lo stesso di Benelli: naked, sportive e crossover, dalla 125 alla 900.')]),
          '\n'.join([
@@ -364,7 +299,12 @@ squadra = cover(('26', 'misano-5836'), '\n'.join([
     p_muted('Dal 2016 la nostra squadra fa crescere i giovani piloti: sei titoli italiani tra CIV e CIV Junior, il '
             'secondo posto nell’ESBK Talent 2025 e, nel 2026, le vittorie nel campionato spagnolo e il debutto nella '
             'Moto4 European Cup.', None, '#e2e3e7'),
-    btns(btn(SISTER, 'Il sito della squadra'), btn('/squadra-corse/', 'Il palmarès', outline=True, white=True))]))
+    p_muted('Ogni weekend di gara è un banco di prova anche per l’officina. Quello che impariamo in pista lo ritrovi '
+            'sulla tua moto:', None, '#e2e3e7'),
+    ul(['<strong>Motori</strong> preparati e provati al banco Dynojet come quelli della squadra',
+        '<strong>Sospensioni</strong> messe a punto con il metodo che usiamo tra un turno e l’altro',
+        '<strong>Assistenza in pista</strong> nei tuoi track day, con la stessa cura del nostro box']),
+    btns(btn(SISTER, 'Il sito della squadra'), btn('/assistenza-in-pista/', 'Assistenza in pista', outline=True, white=True))]))
 
 # 1) "Moto nuove e usate" -> marchi; 2) cover squadra + news -> dyno, storia, squadra
 section('<p class="fm-eyebrow">Concessionaria</p>', '<!-- /wp:group -->\n\n<!-- wp:cover', marche + '\n\n<!-- wp:cover',

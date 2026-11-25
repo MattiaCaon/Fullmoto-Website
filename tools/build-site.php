@@ -123,6 +123,8 @@ function fm_render( $html ) {
 				return fm_img_block( fm_id26( $parts[0] ), $parts[1] ?? 'large', $parts[2] ?? null, [ 'attrs' => [ 'style' => [ 'border' => [ 'radius' => '6px' ] ] ] ] );
 			case 'img':
 				return fm_img_block( fm_new_id( $parts[0] ), $parts[1] ?? 'large', $parts[2] ?? null, [ 'attrs' => [ 'style' => [ 'border' => [ 'radius' => '6px' ] ] ] ] );
+			case 'brand':   // {{brand:file|alt}}: logo da theme/fullmoto/assets/, importato nella libreria media
+				return fm_img_block( fm_brand_asset( 'brand-' . $parts[0], $parts[0], $parts[1] ?? '' ), 'full', $parts[1] ?? null );
 			case 'file':
 				$id  = fm_new_id( $parts[0] );
 				$url = wp_get_attachment_url( $id );
@@ -187,6 +189,16 @@ foreach ( $pages as $i => $p ) {
 	$ids[ $p['slug'] ] = $id;
 }
 $GLOBALS['fm_ids'] = $ids;
+
+// Le pagine sulla squadra corse ora stanno sul sito della squadra: qui le eliminiamo
+// e il tema reindirizza i vecchi indirizzi (opzione fm_moved_pages, vedi functions.php).
+$moved_pages = [ 'squadra-corse' => '', 'collaborazioni-racing' => 'collaborazioni-racing/', 'galleria-racing' => 'galleria/' ];
+update_option( 'fm_moved_pages', $moved_pages, false );
+foreach ( array_keys( $moved_pages ) as $slug ) {
+	foreach ( get_posts( [ 'post_type' => 'page', 'name' => $slug, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ] ) as $pid ) {
+		wp_delete_post( $pid, true );
+	}
+}
 WP_CLI::log( 'Pagine: ' . count( $ids ) );
 
 update_option( 'show_on_front', 'page' );
@@ -230,16 +242,9 @@ $nav = implode( "\n", [
 		fm_link( 'banco-prova-dynojet' ),
 		fm_link( 'centraline-moto' ),
 		fm_link( 'assistenza-in-pista' ),
-	] ),
-	fm_sub( 'squadra-corse', 'Squadra corse', [
-		'<!-- wp:navigation-link {"label":"Sito Fullmoto Squadra Corse","url":"https://fm-sister.invalid/","kind":"custom","className":"fm-sister-link"} /-->',
-		fm_link( 'squadra-corse', 'Palmarès' ),
-		fm_link( 'collaborazioni-racing' ),
-		fm_link( 'galleria-racing' ),
 		fm_link( 'galleria-clienti-privati' ),
-		fm_link( 'dicono-di-noi' ),
 	] ),
-	fm_link( 'chi-siamo' ),
+	fm_sub( 'chi-siamo', 'Chi siamo', [ fm_link( 'chi-siamo' ), fm_link( 'dicono-di-noi' ) ] ),
 	fm_link( 'contatti' ),
 ] );
 
@@ -286,6 +291,9 @@ require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 function fm_brand_asset( $role, $file, $alt ) {
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
 	$path = get_stylesheet_directory() . '/assets/' . $file;
 	$hash = md5_file( $path );
 	$old  = get_posts( [ 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_fm_brand', 'meta_value' => $role, 'numberposts' => -1, 'fields' => 'ids' ] );

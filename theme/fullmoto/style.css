@@ -220,4 +220,6 @@ ol.fm-steps > li::before {
 }
 
 /* Loghi dei marchi */
-.fm-brand-logo img { max-height: 84px; width: auto !important; }
+.fm-brand-logo { height: 72px; display: flex; align-items: center; }
+.fm-brand-logo figure { margin: 0; }
+.fm-brand-logo img { max-height: 72px; max-width: min(100%, 240px); width: auto !important; height: auto; display: block; }

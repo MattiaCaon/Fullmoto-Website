@@ -216,6 +216,8 @@ add_filter( 'render_block', function ( $html ) {
  * Le news racing ora stanno solo sul sito della squadra, con gli stessi
  * indirizzi: i vecchi link (/slug-news/, /news/, /category/...) ci arrivano
  * con un redirect permanente. Elenco degli slug: opzione fm_moved_to_sister.
+ * Lo stesso vale per le pagine Squadra corse, Collaborazioni racing e Galleria
+ * racing (opzione fm_moved_pages).
  * ------------------------------------------------------------------ */
 add_action( 'template_redirect', function () {
 	if ( ! is_404() && ! is_home() && ! is_category() && ! is_date() ) {
@@ -224,8 +226,11 @@ add_action( 'template_redirect', function () {
 	$path  = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
 	$path  = preg_replace( '#^index\.php/?#', '', $path );
 	$moved = (array) get_option( 'fm_moved_to_sister', [] );
+	$pages = (array) get_option( 'fm_moved_pages', [] );   // pagina => percorso sul sito della squadra
 	$dest  = null;
-	if ( $path === 'news' || str_starts_with( $path, 'news/' ) || is_home() ) {
+	if ( isset( $pages[ $path ] ) ) {
+		$dest = $pages[ $path ];
+	} elseif ( $path === 'news' || str_starts_with( $path, 'news/' ) || is_home() ) {
 		$dest = 'news/';
 	} elseif ( preg_match( '#^category/([a-z0-9-]+)#', $path, $m ) ) {
 		$dest = 'category/' . $m[1] . '/';
@@ -234,7 +239,7 @@ add_action( 'template_redirect', function () {
 	} elseif ( preg_match( '#^\d{4}(/\d{2})?$#', $path ) ) {
 		$dest = 'news/';
 	}
-	if ( $dest ) {
+	if ( null !== $dest ) {
 		wp_redirect( fullmoto_sister_url() . $dest, 301 );   // dominio esterno: wp_redirect, non wp_safe_redirect
 		exit;
 	}
