@@ -35,6 +35,17 @@ function fm_new_id( $old ) {
 	return (int) $map[ (int) $old ];
 }
 
+// Foto 2026 importate da import-foto-2026.php (chiave → ID)
+$GLOBALS['fm_map26'] = get_option( 'fm_media_2026', [] );
+function fm_id26( $key ) {
+	$key = trim( $key );
+	if ( empty( $GLOBALS['fm_map26'][ $key ] ) ) {
+		WP_CLI::warning( "foto 2026 $key non trovata: esegui import-foto-2026.php" );
+		return 0;
+	}
+	return (int) $GLOBALS['fm_map26'][ $key ];
+}
+
 function fm_alt( $id ) {
 	return (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
 }
@@ -104,6 +115,12 @@ function fm_render( $html ) {
 				return esc_url( wp_get_attachment_image_url( fm_new_id( $parts[0] ), $parts[1] ?? 'large' ) );
 			case 'id':
 				return (string) fm_new_id( $parts[0] );
+			case 'src26':
+				return esc_url( wp_get_attachment_image_url( fm_id26( $parts[0] ), $parts[1] ?? 'large' ) );
+			case 'id26':
+				return (string) fm_id26( $parts[0] );
+			case 'img26':
+				return fm_img_block( fm_id26( $parts[0] ), $parts[1] ?? 'large', $parts[2] ?? null, [ 'attrs' => [ 'style' => [ 'border' => [ 'radius' => '6px' ] ] ] ] );
 			case 'img':
 				return fm_img_block( fm_new_id( $parts[0] ), $parts[1] ?? 'large', $parts[2] ?? null, [ 'attrs' => [ 'style' => [ 'border' => [ 'radius' => '6px' ] ] ] ] );
 			case 'file':
@@ -174,7 +191,7 @@ WP_CLI::log( 'Pagine: ' . count( $ids ) );
 
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $ids['home'] );
-update_option( 'page_for_posts', $ids['news'] );
+update_option( 'page_for_posts', 0 );
 update_option( 'wp_page_for_privacy_policy', $ids['privacy-policy'] );
 update_option( 'posts_per_page', 12 );
 
@@ -222,7 +239,6 @@ $nav = implode( "\n", [
 		fm_link( 'galleria-clienti-privati' ),
 		fm_link( 'dicono-di-noi' ),
 	] ),
-	fm_link( 'news' ),
 	fm_link( 'chi-siamo' ),
 	fm_link( 'contatti' ),
 ] );
@@ -239,145 +255,56 @@ $nav_id   = wp_insert_post( wp_slash( [
 WP_CLI::log( "Menu: $nav_id" );
 
 /* ------------------------------------------------------------------ *
- * News: articoli dal vecchio sito, ripuliti
+ * News: le news del vecchio sito parlano tutte di corse e ora stanno sul
+ * sito della squadra (stessi indirizzi). Qui le eliminiamo e salviamo gli
+ * slug: il tema reindirizza i vecchi link al sito gemello (vedi functions.php).
  * ------------------------------------------------------------------ */
 $old_posts = json_decode( file_get_contents( '/old-site/json/posts-1.json' ), true );
-$titles    = json_decode( file_get_contents( CONTENT_DIR . 'post-titles.json' ), true );
-
-$cats = [
-	'civ-junior'  => 'CIV Junior',
-	'civ'         => 'CIV – Campionato Italiano Velocità',
-	'mondiale'    => 'Mondiale',
-	'eventi'      => 'Eventi e premiazioni',
-	'squadra'     => 'Squadra corse',
-];
-$cat_ids = [];
-foreach ( $cats as $slug => $name ) {
-	$t = term_exists( $slug, 'category' ) ?: wp_insert_term( $name, 'category', [ 'slug' => $slug ] );
-	$cat_ids[ $slug ] = (int) ( is_array( $t ) ? $t['term_id'] : $t );
+update_option( 'fm_moved_to_sister', array_values( array_map( fn( $op ) => $op['slug'], $old_posts ) ), false );
+$del = 0;
+foreach ( get_posts( [ 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ] ) as $pid ) {
+	// le foto restano nella libreria media (servono alle gallerie racing)
+	wp_delete_post( $pid, true );
+	$del++;
 }
-// "Senza categoria" -> rinomina in "Squadra corse" non serve: la eliminiamo come default
-update_option( 'default_category', $cat_ids['squadra'] );
-$uncat = get_term_by( 'slug', 'uncategorized', 'category' ) ?: get_term_by( 'slug', 'senza-categoria', 'category' );
-if ( $uncat && (int) $uncat->term_id !== $cat_ids['squadra'] ) {
-	wp_delete_term( $uncat->term_id, 'category' );
+WP_CLI::log( "News eliminate (spostate sul sito della squadra): $del" );
+foreach ( get_posts( [ 'post_type' => 'page', 'name' => 'news', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ] ) as $pid ) {
+	wp_delete_post( $pid, true );   // /news/ ora porta al sito della squadra
+}
+foreach ( [ 'civ-junior', 'civ', 'mondiale', 'eventi' ] as $slug ) {
+	$t = get_term_by( 'slug', $slug, 'category' );
+	if ( $t && (int) get_option( 'default_category' ) !== (int) $t->term_id ) {
+		wp_delete_term( $t->term_id, 'category' );
+	}
 }
 
-function fm_category_for( $title, $text, $date ) {
-	$t = mb_strtolower( $title . ' ' . $text );
-	if ( preg_match( '/eicma|premiazion|coni|grafica|sponsor|parlano|ricordi|miglior responsabile|expo/', $t ) ) return 'eventi';
-	if ( preg_match( '/minigp|junior|ohvale/', mb_strtolower( $title ) ) ) return 'civ-junior';
-	if ( preg_match( '/\bwss\b|world supersport|sbk ssp|mondial|moto ?2|phillip|tailandia|assen|donington|parkingo/', $t ) ) return 'mondiale';
-	if ( preg_match( '/\bciv\b|premoto|ss ?600|stock|mes 600|campionato italiano/', $t ) ) return 'civ';
-	return 'squadra';
-}
-
-function fm_clean_html( $html ) {
-	$html = preg_replace( '#<(script|style)[^>]*>.*?</\1>#si', '', $html );
-	$html = preg_replace( '#\[/?[a-z_]+[^\]]*\]#i', '', $html );                       // shortcode del vecchio page builder
-	$html = preg_replace( '#</?(span|div|font)[^>]*>#i', '', $html );                 // wrapper inutili
-	$html = preg_replace( '#<(p|strong|em|b|i|a)\s+(?!href)[^>]*>#i', '<$1>', $html );   // via classi/stili inline
-	$html = preg_replace( '#<a\s+[^>]*?href="([^"]+)"[^>]*>#i', '<a href="$1">', $html );
-	$html = str_replace( [ '<b>', '</b>', '<i>', '</i>' ], [ '<strong>', '</strong>', '<em>', '</em>' ], $html );
-	$html = preg_replace( '#<pre[^>]*>(.*?)</pre>#si', '<p>$1</p>', $html );
-	$html = preg_replace( '#(<br\s*/?>\s*){2,}#i', '</p><p>', $html );
-	$html = preg_replace( '#https?://(www\.)?fullmoto\.it/(index\.php/)?#i', '/', $html );
-	return $html;
-}
-
-// Correzioni di testo ricorrenti (abbreviazioni e refusi del vecchio sito)
-function fm_fix_text( $s ) {
-	$rep = [
-		'/\b(il|dal|del|nel|sul|al)[\s\x{A0}]+ns\.?(?=\s)/iu'   => '$1 nostro',
-		'/\b(la|dalla|della|nella|sulla|alla)[\s\x{A0}]+ns\.?(?=\s)/iu' => '$1 nostra',
-		'/\b(i|dai|dei|nei|sui|ai)[\s\x{A0}]+ns\.?(?=\s)/iu'    => '$1 nostri',
-		'/\b(le|dalle|delle|nelle|sulle|alle)[\s\x{A0}]+ns\.?(?=\s)/iu' => '$1 nostre',
-		'/ x (il|la|i|le|lo|gli|un|una) /u' => ' per $1 ',
-		'/\barivata\b/u'     => 'arrivata',
-		'/monopolizzatto/u'  => 'monopolizzato',
-		'/incoveniente/u'    => 'inconveniente',
-		'/\s+([,.;:!?])/u'   => '$1',
-		'/([!?.]){3,}/u'     => '$1',
-		'/ {2,}/u'           => ' ',
-	];
-	return preg_replace( array_keys( $rep ), array_values( $rep ), $s );
-}
-
-function fm_to_blocks( $html ) {
-	$html = fm_clean_html( $html );
-	preg_match_all( '#<p>(.*?)</p>#si', $html, $m );
-	$out = [];
-	foreach ( $m[1] as $p ) {
-		$p = trim( preg_replace( '#^(<br\s*/?>|\s|&nbsp;)+|(<br\s*/?>|\s|&nbsp;)+$#i', '', $p ) );
-		$text = trim( html_entity_decode( wp_strip_all_tags( $p ) ) );
-		if ( $text === '' ) continue;
-		$p = fm_fix_text( $p );
-		// paragrafo che è solo un'etichetta in grassetto ("Gara-1") -> sottotitolo
-		if ( preg_match( '#^<strong>([^<]{2,40})</strong>$#', $p, $h ) ) {
-			$out[] = "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">" . $h[1] . "</h3>\n<!-- /wp:heading -->";
-			continue;
+/* ------------------------------------------------------------------ *
+ * Logo e icona del sito dal tema (assets/logo-fullmoto.png, assets/icona-fullmoto.png).
+ * Se il file cambia (hash diverso) l'allegato viene sostituito.
+ * ------------------------------------------------------------------ */
+require_once ABSPATH . 'wp-admin/includes/media.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/image.php';
+function fm_brand_asset( $role, $file, $alt ) {
+	$path = get_stylesheet_directory() . '/assets/' . $file;
+	$hash = md5_file( $path );
+	$old  = get_posts( [ 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_fm_brand', 'meta_value' => $role, 'numberposts' => -1, 'fields' => 'ids' ] );
+	foreach ( $old as $id ) {
+		if ( get_post_meta( $id, '_fm_brand_hash', true ) === $hash ) {
+			return $id;
 		}
-		// citazione di un pilota: "Nome: “...”"
-		if ( preg_match( '#^<strong>([^<]{3,40}):?</strong>:?\s*<em>(.+)</em>$#s', $p, $q ) ) {
-			$out[] = "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>" . trim( $q[2] ) . "</p>\n<!-- /wp:paragraph --><cite>" . trim( $q[1], ' :' ) . "</cite></blockquote>\n<!-- /wp:quote -->";
-			continue;
-		}
-		$out[] = "<!-- wp:paragraph -->\n<p>" . $p . "</p>\n<!-- /wp:paragraph -->";
+		wp_delete_attachment( $id, true );
 	}
-	return $out;
+	$tmp = wp_tempnam( $file );
+	copy( $path, $tmp );
+	$id = media_handle_sideload( [ 'name' => $file, 'tmp_name' => $tmp ], 0, $alt );
+	update_post_meta( $id, '_fm_brand', $role );
+	update_post_meta( $id, '_fm_brand_hash', $hash );
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	return $id;
 }
-
-$n = 0;
-foreach ( $old_posts as $op ) {
-	$old_id = (int) $op['id'];
-	$title  = $titles[ (string) $old_id ] ?? fm_fix_text( html_entity_decode( $op['title']['rendered'], ENT_QUOTES ) );
-	$blocks = fm_to_blocks( $op['content']['rendered'] );
-
-	// foto collegate all'articolo (oltre all'immagine in evidenza) -> galleria
-	$featured = $op['featured_media'] ? fm_new_id( $op['featured_media'] ) : 0;
-	$extra    = array_values( array_diff( fm_children_of_old( $old_id ), [ $featured ] ) );
-	if ( $extra ) {
-		$blocks[] = fm_gallery_block( $extra, min( 3, max( 2, count( $extra ) ) ) );
-	}
-	if ( ! $blocks && $featured ) {
-		$blocks[] = "<!-- wp:paragraph -->\n<p>Le immagini della giornata.</p>\n<!-- /wp:paragraph -->";
-	}
-
-	$plain   = trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( implode( ' ', $blocks ) ) ) ) );
-	$excerpt = $plain !== '' && $plain !== 'Le immagini della giornata.' ? wp_trim_words( $plain, 30, '…' ) : $title . '.';
-
-	$existing = get_posts( [ 'post_type' => 'post', 'meta_key' => '_fm_old_id', 'meta_value' => $old_id, 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ] );
-	$data = [
-		'ID'             => $existing ? $existing[0] : 0,
-		'post_type'      => 'post',
-		'post_status'    => 'publish',
-		'post_name'      => $op['slug'],
-		'post_title'     => $title,
-		'post_content'   => implode( "\n\n", $blocks ),
-		'post_excerpt'   => $excerpt,
-		'post_date'      => str_replace( 'T', ' ', $op['date'] ),
-		'comment_status' => 'closed',
-		'ping_status'    => 'closed',
-		'post_category'  => [ $cat_ids[ fm_category_for( $title, $plain, $op['date'] ) ] ],
-	];
-	$pid = wp_insert_post( wp_slash( $data ), true );
-	if ( is_wp_error( $pid ) ) {
-		WP_CLI::warning( "post $old_id: " . $pid->get_error_message() );
-		continue;
-	}
-	update_post_meta( $pid, '_fm_old_id', $old_id );
-	if ( $featured ) {
-		set_post_thumbnail( $pid, $featured );
-	}
-	// collega le foto all'articolo come allegati
-	foreach ( array_merge( [ $featured ], $extra ) as $aid ) {
-		if ( $aid && ! wp_get_post_parent_id( $aid ) ) {
-			wp_update_post( [ 'ID' => $aid, 'post_parent' => $pid ] );
-		}
-	}
-	$n++;
-}
-WP_CLI::log( "News: $n" );
+set_theme_mod( 'custom_logo', fm_brand_asset( 'logo', 'logo-fullmoto.png', 'Fullmoto' ) );
+update_option( 'site_icon', fm_brand_asset( 'icon', 'icona-fullmoto.png', 'Fullmoto' ) );
 
 flush_rewrite_rules( false );
 WP_CLI::success( 'Sito costruito.' );

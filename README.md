@@ -44,8 +44,10 @@ docker compose run --rm wpcli plugin list
 ## 3. Importa foto e costruisci il sito
 
 ```bash
-docker compose run --rm wpcli eval-file /tools/import-media.php   # foto → Libreria Media
-docker compose run --rm wpcli eval-file /tools/build-site.php     # pagine, menu, news
+python3 -I tools/genera-contenuti.py                                # rigenera alcune pagine (vedi sotto)
+docker compose run --rm wpcli eval-file /tools/import-media.php     # foto → Libreria Media
+docker compose run --rm wpcli eval-file /tools/import-foto-2026.php # 6 foto 2026 della squadra (dal progetto gemello)
+docker compose run --rm wpcli eval-file /tools/build-site.php       # pagine, menu, logo, redirect news
 ```
 
 Entrambi gli script si possono rilanciare: aggiornano, non duplicano.
@@ -53,9 +55,16 @@ Entrambi gli script si possono rilanciare: aggiornano, non duplicano.
 - `import-media.php` copia le foto mantenendo i percorsi `uploads/AAAA/MM/` e riporta
   titolo/data/alt originali. Salta le immagini demo del vecchio tema e i `.bmp`
   (duplicati di un `.jpg`).
+- `genera-contenuti.py` scrive home, moto nuove, officina, banco prova, chi siamo e squadra
+  corse in `tools/content/pages/` (la home parte da `tools/content/home.tpl.html`). Le altre
+  pagine in quella cartella sono scritte a mano.
 - `build-site.php` crea le pagine da `tools/content/pages/*.html` (titoli, estratti e
-  immagini in evidenza in `tools/content/pages.json`), il menu e importa le 83 news
-  ripulite (titoli riscritti in `tools/content/post-titles.json`).
+  immagini in evidenza in `tools/content/pages.json`), il menu, logo e icona (dal tema).
+- **News:** le 83 news del vecchio sito parlano tutte di corse e sono state spostate sul sito
+  della squadra, con gli stessi indirizzi. Qui `build-site.php` le elimina e salva gli slug
+  nell'opzione `fm_moved_to_sister`; il tema reindirizza (301) i vecchi link, `/news/` e
+  `/category/...` al sito della squadra. Le foto restano nella libreria media.
+- I testi evidenziati in giallo sono dati da confermare prima della messa online.
   **Attenzione:** rilanciandolo sovrascrive le pagine con i file in `tools/content/`;
   dopo aver iniziato a modificarle dall'editor di WordPress non rilanciarlo più
   (o riporta prima le modifiche nei file).
@@ -64,7 +73,7 @@ Entrambi gli script si possono rilanciare: aggiornano, non duplicano.
 
 | Cartella | Cosa c'è |
 |---|---|
-| `theme/fullmoto/` | Tema figlio di Twenty Twenty-Five: colori, font, header, footer, template, SEO e sicurezza (`functions.php`) |
+| `theme/fullmoto/` | Tema figlio di Twenty Twenty-Five: colori, font, header, footer, template, SEO e sicurezza (`functions.php`). Logo: `assets/logo-fullmoto.png` (logo ovale Fullmoto) |
 | `tools/` | Script di import/costruzione e contenuti delle pagine |
 | `old-site/` | Copia del vecchio sito (sola lettura) |
 | `wp-content/` | Upload, plugin e temi di WordPress (gestita dal container) |
@@ -91,6 +100,12 @@ Dettagli nel README di quel progetto.
 - [ ] Inserire la **partita IVA** nel footer (`theme/fullmoto/parts/footer.html`) e nella privacy
 - [ ] Completare e far verificare la pagina **Privacy e cookie**
 - [ ] Verificare orari, telefoni ed e-mail (presi dal vecchio sito)
+- [ ] Confermare i modelli Fantic e QJMotor in listino (pagina Moto nuove) e i passaggi «Come lavoriamo»
+      in Officina e Banco prova (evidenziati in giallo)
+- [ ] Logo: c'è solo la versione 316 px del vecchio sito; se esiste un originale vettoriale, sostituire
+      `theme/fullmoto/assets/logo-fullmoto.png` e rilanciare `build-site.php`
+- [ ] Se si vorranno news della concessionaria (eventi, novità Fantic/QJMotor), ricreare la pagina News
+      e togliere il redirect di `/news/` in `functions.php`
 - [ ] Cambiare utente e password admin (non `admin`/`admin`!)
 - [ ] *Impostazioni → Lettura*: togliere la spunta "Scoraggia i motori di ricerca"
 - [ ] Non copiare `WP_DEVELOPMENT_MODE` in produzione (serve solo in locale)
@@ -106,4 +121,4 @@ Dettagli nel README di quel progetto.
 | Fermare | `docker compose down` |
 | Ripartire da zero | `docker compose down -v && sudo rm -rf wp-content/*` |
 | Log | `docker compose logs -f wordpress` |
-| Backup DB | `docker compose exec db mariadb-dump -ufullmoto -plocale-fullmoto-2026 fullmoto > backup.sql` |
+| Backup DB | `docker compose exec db sh -c 'mariadb-dump -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE"' > backup.sql` |

@@ -76,6 +76,9 @@ services:
       - ./old-site:/old-site:ro
       # script di import/configurazione (tools/*.php)
       - ./tools:/tools:ro
+      # alcune foto 2026 della squadra (copie web create nel progetto fullmoto-squadracorse)
+      - ../fullmoto-squadracorse/FotovalenciaAragonMisanoStagione2026/_web:/foto2026:ro
+      - ../fullmoto-squadracorse/tools/content/foto-2026.json:/foto2026.json:ro
 
   phpmyadmin:
     image: phpmyadmin:5

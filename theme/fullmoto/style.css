@@ -2,7 +2,7 @@
 Theme Name: Fullmoto
 Template: twentytwentyfive
 Description: Tema figlio di Twenty Twenty-Five per Full Moto sas — concessionaria, officina e squadra corse.
-Version: 1.0.1
+Version: 1.1.0
 Requires at least: 6.7
 Requires PHP: 8.1
 Text Domain: fullmoto
@@ -199,3 +199,25 @@ Text Domain: fullmoto
 
 .fm-sister-link a::after, a.fm-sister-link::after { content: " ↗"; }
 .fm-sister-link { font-weight: 600; }
+
+/* Card scure con bordo rosso (piloti, numeri chiave) */
+.fm-rider { position: relative; overflow: hidden; border-left: 4px solid var(--wp--preset--color--accent-1); }
+
+/* Dati da verificare prima della pubblicazione (bozza) */
+mark.fm-verify { background: #fff1b8; color: inherit; padding: 0 .15em; border-radius: 2px; }
+.has-contrast-background-color mark.fm-verify, .has-accent-2-background-color mark.fm-verify { background: #6b5a12; }
+
+/* Passaggi numerati (es. sessione al banco prova) */
+ol.fm-steps { list-style: none; counter-reset: fm-step; padding-left: 0; }
+ol.fm-steps > li { counter-increment: fm-step; position: relative; padding-left: 3.2rem; margin-bottom: 1.1rem; min-height: 2.2rem; }
+ol.fm-steps > li::before {
+	content: counter(fm-step);
+	position: absolute; left: 0; top: -.15em;
+	width: 2.2rem; height: 2.2rem; border-radius: 50%;
+	display: grid; place-items: center;
+	background: var(--wp--preset--color--accent-1); color: #fff;
+	font-family: var(--wp--preset--font-family--fira-sans); font-weight: 700;
+}
+
+/* Loghi dei marchi */
+.fm-brand-logo img { max-height: 84px; width: auto !important; }
