@@ -102,7 +102,6 @@ Restano qui «I nostri clienti in pista» (menu Officina) e «Rassegna stampa» 
 
 ### Prima di andare online
 
-- [ ] Inserire la **partita IVA** nel footer (`theme/fullmoto/parts/footer.html`) e nella privacy
 - [ ] Completare e far verificare la pagina **Privacy e cookie**
 - [ ] Verificare orari, telefoni ed e-mail (presi dal vecchio sito)
 - [ ] Confermare i modelli Fantic e QJMotor in listino (pagina Moto nuove) e i passaggi «Come lavoriamo»

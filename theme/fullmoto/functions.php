@@ -18,6 +18,7 @@ function fullmoto_business() {
 		'phone'     => '+39 0331 202471',
 		'mobile'    => '+39 348 6547344',
 		'email'     => 'info@fullmoto.it',
+		'vat'       => 'IT02348390127',
 		'founded'   => '1997',
 		'facebook'  => 'https://www.facebook.com/fullmoto.it',
 		'facebook2' => 'https://www.facebook.com/FullmotoSquadraCorse.it',
@@ -93,6 +94,7 @@ add_action( 'wp_head', function () {
 		'url'          => home_url( '/' ),
 		'telephone'    => $b['phone'],
 		'email'        => $b['email'],
+		'vatID'        => $b['vat'],
 		'foundingDate' => $b['founded'],
 		'address'      => [
 			'@type'           => 'PostalAddress',
