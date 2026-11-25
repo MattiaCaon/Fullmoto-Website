@@ -1,0 +1,15 @@
+# Segreti e credenziali locali
+.env
+.credenziali-*
+
+# Dati generati da WordPress (upload, plugin, cache) e dal database
+wp-content/
+
+# Copia scaricata del vecchio sito (544 MB, si riscarica con scarica-vecchio-sito.sh)
+old-site/
+
+# Varie
+__pycache__/
+*.pyc
+.DS_Store
+*.swp

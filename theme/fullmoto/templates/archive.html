@@ -1,0 +1,48 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"},"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group" style="margin-top:0">
+	<!-- wp:group {"align":"full","className":"fm-page-head fm-tricolore","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}},"elements":{"heading":{"color":{"text":"var:preset|color|base"}}}},"backgroundColor":"accent-2","textColor":"base","layout":{"type":"constrained","contentSize":"1240px"}} -->
+	<div class="wp-block-group alignfull fm-page-head fm-tricolore has-base-color has-accent-2-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40)">
+		<!-- wp:paragraph {"className":"fm-eyebrow"} -->
+		<p class="fm-eyebrow">Fullmoto Squadra Corse</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:query-title {"type":"archive","showPrefix":false,"level":1,"style":{"typography":{"fontStyle":"italic","textTransform":"uppercase"}},"fontSize":"hero"} /-->
+		<!-- wp:term-description {"style":{"color":{"text":"#c9cad0"}}} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
+	<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40)">
+	<!-- wp:query {"queryId":1,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"align":"wide","layout":{"type":"default"}} -->
+	<div class="wp-block-query alignwide">
+		<!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
+			<!-- wp:group {"className":"fm-news-card","style":{"spacing":{"blockGap":"0.6rem"}},"layout":{"type":"default"}} -->
+			<div class="wp-block-group fm-news-card">
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","style":{"border":{"radius":"6px"}}} /-->
+				<!-- wp:post-date /-->
+				<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"large"} /-->
+				<!-- wp:post-excerpt {"excerptLength":22,"fontSize":"small","style":{"color":{"text":"var:preset|color|accent-4"}}} /-->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-pagination {"paginationArrow":"arrow","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"flex","justifyContent":"center"}} -->
+			<!-- wp:query-pagination-previous {"label":"Più recenti"} /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next {"label":"Meno recenti"} /-->
+		<!-- /wp:query-pagination -->
+
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph -->
+			<p>Nessun articolo trovato.</p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
+	</div>
+	<!-- /wp:query -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

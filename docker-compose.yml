@@ -1,0 +1,92 @@
+# Ambiente locale per il nuovo sito fullmoto.it
+# Avvio:   docker compose up -d
+# Sito:    http://localhost:8080
+# DB GUI:  http://localhost:8081  (phpMyAdmin, solo con: docker compose --profile tools up -d)
+# Stop:    docker compose down          (i dati restano)
+# Reset:   docker compose down -v       (cancella database e core WordPress)
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: fm_
+      WORDPRESS_DEBUG: "1"
+      # solo in locale: niente cache di pattern/template del tema durante lo sviluppo
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_DEVELOPMENT_MODE', 'theme' );
+        define( 'DISALLOW_FILE_EDIT', true );
+    volumes:
+      - wp_core:/var/www/html
+      # temi, plugin e upload restano in una cartella visibile del progetto
+      - ./wp-content:/var/www/html/wp-content
+      # tema figlio Fullmoto (sorgente nel progetto)
+      - ./theme/fullmoto:/var/www/html/wp-content/themes/fullmoto:ro
+      # foto scaricate dal vecchio sito, leggibili dal container per l'import
+      - ./old-site:/old-site:ro
+      - ./php.ini:/usr/local/etc/php/conf.d/fullmoto.ini:ro
+
+  # WP-CLI: docker compose run --rm wpcli <comando>
+  wpcli:
+    image: wordpress:cli-php8.3
+    profiles: ["tools"]
+    entrypoint: ["wp"]
+    user: "33:33"
+    depends_on:
+      - wordpress
+    environment:
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_DEVELOPMENT_MODE', 'theme' );
+        define( 'DISALLOW_FILE_EDIT', true );
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: fm_
+    volumes:
+      - wp_core:/var/www/html
+      - ./wp-content:/var/www/html/wp-content
+      - ./theme/fullmoto:/var/www/html/wp-content/themes/fullmoto:ro
+      - ./old-site:/old-site:ro
+      # script di import/configurazione (tools/*.php)
+      - ./tools:/tools:ro
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    profiles: ["tools"]
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8081:80"
+    environment:
+      PMA_HOST: db
+
+volumes:
+  db_data:
+  wp_core:

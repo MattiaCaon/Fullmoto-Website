@@ -1,0 +1,41 @@
+[
+	{ "slug": "home", "title": "Home", "template": "page-no-title", "featured": 1586,
+	  "excerpt": "Fullmoto a Cassano Magnago (VA): concessionaria Fantic e QJMotor, usato garantito, officina multimarche, preparazione motori e banco prova Dynojet dal 1997." },
+
+	{ "slug": "moto-nuove", "title": "Moto nuove", "featured": 23858,
+	  "excerpt": "Concessionario Fantic dal 2007 e QJMotor dal 2024: scopri i modelli disponibili e passa a provarli in concessionaria." },
+	{ "slug": "moto-usate", "title": "Moto usate", "featured": 1766,
+	  "excerpt": "Usato delle migliori marche, controllato in officina, garantito e finanziabile." },
+
+	{ "slug": "officina", "title": "Officina multimarche", "featured": 1381,
+	  "excerpt": "Manutenzione, riparazioni, diagnosi e gomme per moto e scooter di ogni marca, con la cura di chi lavora anche nelle corse." },
+	{ "slug": "sospensioni-moto", "title": "Sospensioni", "featured": 1388,
+	  "excerpt": "Revisione, taratura e assetto di forcelle e ammortizzatori per strada e pista. Centro assistenza autorizzato Öhlins, Mupo e FG Gubellini." },
+	{ "slug": "preparazioni-motori", "title": "Preparazione motori", "featured": 1365,
+	  "excerpt": "Preparazioni Stock e Superbike, lavorazioni CNC e messa a punto al banco: più prestazioni senza rinunciare all'affidabilità." },
+	{ "slug": "banco-prova-dynojet", "title": "Banco prova Dynojet", "featured": 1624,
+	  "excerpt": "Sala prove insonorizzata con banco Dynojet 250i: misura di potenza e coppia, carburazioni e mappature su misura." },
+	{ "slug": "centraline-moto", "title": "Centraline e mappature", "featured": 1611,
+	  "excerpt": "Centraline aggiuntive, racing e originali: programmazione e mappature personalizzate verificate sul banco Dynojet." },
+	{ "slug": "assistenza-in-pista", "title": "Assistenza in pista", "featured": 1575,
+	  "excerpt": "Supporto tecnico e logistico in circuito per piloti privati e team: trasporto moto, messa a punto di ciclistica ed elettronica." },
+
+	{ "slug": "squadra-corse", "title": "Squadra corse", "featured": 23859,
+	  "excerpt": "Oltre vent'anni nel Campionato Italiano Velocità e nei mondiali Moto2 e Supersport: titoli, piloti e stagioni di Fullmoto Squadra Corse." },
+	{ "slug": "collaborazioni-racing", "title": "Collaborazioni racing", "featured": 1586,
+	  "excerpt": "Campionati, team e piloti seguiti da Corrado Caon dal 1999 a oggi." },
+	{ "slug": "galleria-racing", "title": "Galleria racing", "featured": 23857,
+	  "excerpt": "Foto da box e circuiti: CIV, CIV Junior e Mondiale Supersport." },
+	{ "slug": "galleria-clienti-privati", "title": "I nostri clienti in pista", "featured": 1658,
+	  "excerpt": "Le moto dei nostri clienti in circuito. Mandaci la tua foto: la pubblichiamo volentieri." },
+	{ "slug": "dicono-di-noi", "title": "Rassegna stampa", "featured": 1642,
+	  "excerpt": "Articoli e servizi dedicati a Fullmoto e alla sua squadra corse." },
+	{ "slug": "news", "title": "News" },
+
+	{ "slug": "chi-siamo", "title": "Chi siamo", "featured": 1379,
+	  "excerpt": "Dal 1997 vendita, assistenza e preparazione moto a Cassano Magnago, con il metodo maturato nelle competizioni." },
+	{ "slug": "contatti", "title": "Contatti", "featured": 1764,
+	  "excerpt": "Via Boscaccio 2, Cassano Magnago (VA). Telefono 0331 202471, aperti dal martedì al sabato." },
+	{ "slug": "privacy-policy", "title": "Privacy e cookie",
+	  "excerpt": "Informativa sul trattamento dei dati personali e sull'uso dei cookie." }
+]
