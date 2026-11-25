@@ -16,7 +16,7 @@ function fullmoto_business() {
 		'city'      => 'Cassano Magnago',
 		'province'  => 'VA',
 		'phone'     => '+39 0331 202471',
-		'mobile'    => '+39 348 6547343',
+		'mobile'    => '+39 348 6547344',
 		'email'     => 'info@fullmoto.it',
 		'founded'   => '1997',
 		'facebook'  => 'https://www.facebook.com/fullmoto.it',

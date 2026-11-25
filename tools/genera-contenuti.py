@@ -159,7 +159,7 @@ write('officina',
                  '<strong>Intervento</strong> – ricambi originali o aftermarket di qualità, scelti con te',
                  '<strong>Verifica</strong> – prova finale e, se serve, controllo al banco Dynojet',
                  '<strong>Consegna</strong> – ti spieghiamo cosa abbiamo fatto e cosa tenere d’occhio']),
-          p_muted(verify('Passaggi da confermare con l’officina') + '.', 'small', '#5c5f66')]),
+          ]),
            'accent-3'),
       h2('Tutte le marche', big=False),
       p('Come concessionari seguiamo le Fantic e le QJMotor che vendiamo, e interveniamo su moto e scooter di tutte le '
@@ -193,12 +193,12 @@ write('banco-prova-dynojet',
            '{{img:1624|large|Grafico di potenza e coppia dal banco Dynojet Fullmoto}}', wide=True),
       band('\n'.join([
           eyebrow('Una sessione al banco'), h2('Come funziona', big=False),
-          steps(['<strong>Controllo della moto</strong> – catena, gomme, livelli: al banco si va solo con la moto in ordine',
+          steps(['<strong>Controllo della moto</strong> – catena, gomme, livelli',
                  '<strong>Prova iniziale</strong> – potenza, coppia e rapporto aria/benzina con la configurazione attuale',
                  '<strong>Messa a punto</strong> – correzione della mappa sulla centralina o della carburazione',
                  '<strong>Prove di verifica</strong> – ripetiamo le misure fino al risultato',
                  '<strong>Risultato</strong> – ti mostriamo il confronto tra le curve prima e dopo']),
-          p_muted(verify('Passaggi da confermare con l’officina') + '.', 'small', '#5c5f66')]),
+          ]),
            'accent-3'),
       h2('Dalla pista alla strada', big=False),
       p('È lo stesso banco su cui mettiamo a punto i motori per i piloti e per la nostra squadra corse, dalla '
@@ -235,7 +235,7 @@ write('chi-siamo',
                  'si tratti di un tagliando, di un cambio gomme, di una preparazione racing o di una mappatura sul banco '
                  'prova Dynojet.')]), wide=True),
       h2('Il nostro staff', big=False),
-      p('Corrado, Sabrina, Enzo e Davide ti aspettano in via Boscaccio 2 a Cassano Magnago, per un consiglio '
+      p('Corrado, Sabrina, Enzo ed Emanuela ti aspettano in via Boscaccio 2 a Cassano Magnago, per un consiglio '
         'sull’acquisto o per prendersi cura della tua moto.'),
       h2('Ricambi e accessori', big=False),
       p('Oltre ai ricambi originali trattiamo accessori e componenti aftermarket di marchi come Akrapovič, Arrow, MIVV, '

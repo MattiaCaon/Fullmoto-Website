@@ -137,7 +137,7 @@ function fm_render( $html ) {
 					[ $k, $v ] = array_pad( explode( '=', $p, 2 ), 2, '' );
 					$opt[ $k ] = $v;
 				}
-				$ids = isset( $opt['parent'] ) ? fm_children_of_old( $opt['parent'] ) : array_map( 'fm_new_id', explode( ',', $opt['ids'] ) );
+				$ids = isset( $opt['parent'] ) ? fm_children_of_old( $opt['parent'] ) : array_map( fn( $x ) => str_starts_with( $x, 'brand:' ) ? fm_brand_asset( 'brand-' . substr( $x, 6 ), substr( $x, 6 ), '' ) : fm_new_id( $x ), explode( ',', $opt['ids'] ) );   // brand:file = logo da theme/fullmoto/assets/
 				$caps = [];
 				if ( isset( $opt['caps'] ) ) {
 					$caps = array_combine( array_slice( $ids, 0, count( explode( ';', $opt['caps'] ) ) ), explode( ';', $opt['caps'] ) );
