@@ -259,3 +259,23 @@ add_filter( 'render_block_core/post-featured-image', function ( $html, $block, $
 	$img   = '<img src="' . esc_url( wp_get_attachment_image_url( $id, 'large' ) ) . '" alt="' . esc_attr( get_post_meta( $id, '_wp_attachment_image_alt', true ) ) . '" class="wp-image-' . $id . ' has-custom-border" style="border-radius:6px"/>';
 	return do_blocks( '<!-- wp:image ' . wp_json_encode( $attrs ) . ' --><figure class="wp-block-image alignwide size-large has-custom-border">' . $img . '</figure><!-- /wp:image -->' );
 }, 10, 3 );
+
+/* Tabelle larghe (4 colonne o più) su smartphone: ogni riga diventa una scheda con le etichette
+   delle colonne. Qui si copia l'intestazione di ogni colonna in data-label; il resto è CSS (style.css). */
+add_filter( 'render_block_core/table', function ( $html ) {
+	if ( ! preg_match( '#<thead.*?</thead>#is', $html, $head ) ) {
+		return $html;
+	}
+	preg_match_all( '#<th\b[^>]*>(.*?)</th>#is', $head[0], $th );
+	$labels = array_map( fn( $t ) => trim( wp_strip_all_tags( $t ) ), $th[1] );
+	if ( count( $labels ) < 4 ) {
+		return $html;
+	}
+	$html = preg_replace_callback( '#<tbody.*?</tbody>#is', fn( $body ) => preg_replace_callback( '#<tr\b.*?</tr>#is', function ( $row ) use ( $labels ) {
+		$i = 0;
+		return preg_replace_callback( '#<td\b([^>]*)>#i', function ( $td ) use ( &$i, $labels ) {
+			return '<td' . $td[1] . ' data-label="' . esc_attr( $labels[ $i++ ] ?? '' ) . '">';
+		}, $row[0] );
+	}, $body[0] ), $html );
+	return preg_replace( '#<figure class="wp-block-table#', '<figure class="wp-block-table fm-table-stack', $html, 1 );
+} );
