@@ -130,28 +130,21 @@ Le foto del catalogo moto si cambiano dalla scheda di ogni moto (Catalogo moto �
 WordPress ha ridimensionato o raddrizzato (`-scaled`, `-rotated`): il sito non li usa (–370 MB). Un vecchio
 link a un originale porta alla copia usata (redirect nel tema). Dopo un nuovo `import-media.php` va rilanciato.
 
-## Pacchetti per register.it e anteprima
+## Pacchetti per register.it
 
 ```bash
 python3 -I tools/prepara-pacchetti.py   # ../consegna/pacchetti-register: database, zip, LEGGIMI.txt, CREDENZIALI.txt
-tools/anteprima.sh                      # ../consegna/anteprima-fullmoto-AAAA-MM-GG.zip: i due siti da aprire nel browser
 ```
-
-`tools/anteprima.sh` è il comando unico per l'anteprima da condividere: fotografa i siti **come sono ora**
-(pagine, foto, catalogo e modifiche fatte in bacheca), avvia da solo i container spenti, aspetta che i siti
-rispondano, crea lo zip con la data nel nome e rispegne quello che ha acceso. Si può indicare un'altra
-cartella di uscita: `tools/anteprima.sh ~/Scrivania`. Usa `tools/crea-anteprima.py`.
 
 `prepara-pacchetti.py` (opzioni `--sito` e `--squadra` per gli indirizzi definitivi) esporta i due database con
 gli indirizzi online, visibili ai motori di ricerca e con un amministratore nuovo (password casuale in
 `CREDENZIALI.txt`), poi ripristina i database locali. Gli zip contengono WordPress, tema, traduzioni,
 `wp-config.php` da completare con i dati del database e `.htaccess` (https, www, redirect); le foto sono in zip
 da ~200 MB. Istruzioni passo passo per cPanel in `LEGGIMI.txt`. La cartella `consegna/` è fuori da git
-(contiene le credenziali): non va condivisa, tranne l'anteprima.
+(contiene le credenziali): non va condivisa.
 
-`crea-anteprima.py` visita tutte le pagine dei due siti locali e le salva come file statici con link relativi:
-si estrae lo zip e si apre `APRI-QUI.html` (nessun server, nessuna connessione). Nell'anteprima le foto delle
-gallerie si aprono in una nuova scheda invece che nel riquadro ingrandito.
+L'anteprima per chi deve vedere i siti è quella online, sempre aggiornata: <https://fullmoto.mattiacaon.it>
+(Fullmoto) e <https://squadracorse.fullmoto.mattiacaon.it> (squadra corse).
 
 ## Catalogo moto nuove (Fantic e QJMotor)
 
