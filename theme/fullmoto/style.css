@@ -329,3 +329,93 @@ ol.fm-steps > li::before {
 		padding-top: .2em;
 	}
 }
+
+/* ---------- Catalogo moto nuove ([fm_catalogo], theme/fullmoto/inc/catalogo.php) ---------- */
+.fm-catalogo { margin-top: var(--wp--preset--spacing--40); }
+.fm-cat-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; margin-bottom: 1rem; }
+.fm-cat-legenda { margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.fm-cat-filtro { font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; }
+.fm-cat-filtro input { width: 1.15rem; height: 1.15rem; accent-color: var(--wp--preset--color--accent-1); }
+
+.fm-badge {
+	display: inline-flex; align-items: center; gap: .4em;
+	font-family: var(--wp--preset--font-family--fira-sans); font-weight: 700; font-size: .8rem;
+	text-transform: uppercase; letter-spacing: .04em;
+	padding: .22em .65em; border-radius: 999px; line-height: 1.4; white-space: nowrap;
+	background: var(--wp--preset--color--accent-3); color: var(--wp--preset--color--accent-4);
+	border: 1px solid var(--wp--preset--color--accent-5);
+}
+.fm-badge::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: currentColor; }
+.fm-badge.is-in_sede { background: #e7f5ea; color: #13652a; border-color: #b6dfc0; }
+.fm-badge.is-in_arrivo { background: #fff4d6; color: #7a5200; border-color: #f0d68e; }
+
+.fm-cat-anno { border: 1px solid var(--wp--preset--color--accent-5); border-radius: 8px; background: var(--wp--preset--color--base); }
+.fm-cat-anno + .fm-cat-anno { margin-top: 1rem; }
+.fm-cat-anno > summary {
+	list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem;
+	padding: 1.1rem 3.2rem 1.1rem 1.4rem; position: relative;
+	background: var(--wp--preset--color--accent-2); color: var(--wp--preset--color--base); border-radius: 7px;
+}
+.fm-cat-anno[open] > summary { border-radius: 7px 7px 0 0; }
+.fm-cat-anno > summary::-webkit-details-marker { display: none; }
+.fm-cat-anno > summary::after {
+	content: ""; position: absolute; right: 1.4rem; top: 50%; width: .7rem; height: .7rem; margin-top: -.5rem;
+	border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(45deg); transition: transform .2s;
+}
+.fm-cat-anno[open] > summary::after { transform: rotate(-135deg); margin-top: -.15rem; }
+.fm-cat-anno > summary:focus-visible { outline: 3px solid var(--wp--preset--color--accent-1); outline-offset: 2px; }
+.fm-cat-anno-t { font-family: var(--wp--preset--font-family--fira-sans); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 1.5rem; }
+.fm-cat-anno-n { color: #c9cad0; font-size: .95rem; }
+
+.fm-cat-marca { padding: 1.5rem 1.4rem .5rem; }
+.fm-cat-marca + .fm-cat-marca { border-top: 1px solid var(--wp--preset--color--accent-5); }
+.fm-cat-marca-h { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: .5rem; }
+.fm-cat-marca-h h3 { margin: 0; line-height: 0; }
+.fm-cat-marca-h h3 img { height: 44px; width: auto; }
+.fm-cat-marca-h a { margin-left: auto; font-weight: 600; font-size: .9rem; text-decoration: none; }
+.fm-cat-gruppo h4 {
+	margin: 1.4rem 0 .8rem; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase;
+	color: var(--wp--preset--color--accent-1); font-family: var(--wp--preset--font-family--fira-sans);
+}
+.fm-cat-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
+
+.fm-moto { display: flex; flex-direction: column; border: 1px solid var(--wp--preset--color--accent-5); border-radius: 6px; overflow: hidden; background: var(--wp--preset--color--base); }
+.fm-moto.is-in_sede { border-color: #b6dfc0; box-shadow: inset 0 3px 0 #2f9e4f; }
+.fm-moto-foto { position: relative; aspect-ratio: 5 / 3; background: #fff; }
+.fm-moto-foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.fm-moto-ph { position: absolute; inset: 0; padding-top: 1.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; background: var(--wp--preset--color--accent-3); color: var(--wp--preset--color--accent-4); font-size: .85rem; }
+.fm-moto-ph img { width: 110px; height: auto; opacity: .55; filter: grayscale(1); }
+.fm-moto-novita { position: absolute; top: .6rem; left: .6rem; background: var(--wp--preset--color--accent-1); color: #fff; font-family: var(--wp--preset--font-family--fira-sans); font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; padding: .2em .6em; border-radius: 3px; }
+.fm-moto-body { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.fm-moto-body > * { margin: 0; }
+.fm-moto-nome { font-size: 1.1rem; line-height: 1.25; }
+.fm-moto-dati { font-size: .9rem; color: var(--wp--preset--color--accent-4); }
+.fm-moto-colori { font-size: .85rem; }
+.fm-moto-colori span { color: var(--wp--preset--color--accent-4); }
+.fm-moto-stato { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .35rem !important; }
+.fm-moto-nota { font-size: .85rem; font-weight: 600; }
+.fm-moto-verifica { font-size: .8rem; }
+.fm-moto-link { margin-top: auto !important; padding-top: .4rem; font-weight: 600; font-size: .9rem; text-decoration: none; white-space: nowrap; }
+.fm-moto-link:hover { text-decoration: underline; }
+
+/* filtro "solo in sede": nasconde le altre moto e i gruppi rimasti vuoti */
+.fm-catalogo.is-solo-sede .fm-moto:not(.is-in_sede),
+.fm-catalogo.is-solo-sede .fm-cat-gruppo:not(:has(.is-in_sede)),
+.fm-catalogo.is-solo-sede .fm-cat-marca:not(:has(.fm-moto.is-in_sede)) { display: none; }
+
+@media (max-width: 599px) {
+	.fm-cat-anno > summary { padding: 1rem 3rem 1rem 1rem; }
+	.fm-cat-anno-t { font-size: 1.25rem; }
+	.fm-cat-marca { padding: 1.2rem .9rem .4rem; }
+	.fm-cat-marca-h a { margin-left: 0; }
+	.fm-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+	.fm-moto-body { padding: .6rem .65rem .75rem; }
+	.fm-moto-nome { font-size: .98rem; }
+	.fm-moto-colori { display: none; }
+	.fm-cat-marca-h h3 img { height: 34px; }
+	.fm-moto-stato .fm-badge { font-size: .66rem; padding: .2em .5em; }
+	.fm-moto-link { font-size: .82rem; }
+	.fm-moto-ph img { width: 72px; }
+	.fm-moto-nota { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) { .fm-cat-anno > summary::after { transition: none; } }

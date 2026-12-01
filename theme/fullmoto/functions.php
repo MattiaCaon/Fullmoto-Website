@@ -26,6 +26,8 @@ function fullmoto_business() {
 	];
 }
 
+require_once __DIR__ . '/inc/catalogo.php';   // catalogo moto nuove (Fantic, QJMotor), modificabile dalla bacheca
+
 /* ------------------------------------------------------------------ *
  * Stili
  * ------------------------------------------------------------------ */

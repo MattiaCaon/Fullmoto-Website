@@ -74,8 +74,6 @@ def h2_white(t):
 
 
 # --------------------------------------------------------------------------- dati comuni
-FANTIC_MODELLI = ('Caballero 500 e 700', 'XMF 125 e XM 50', 'Stealth 125', 'Issimo City')
-QJ_MODELLI = ('SRK 125 e SRK 800 RR', 'SRT 600, 700 e 900 SX', 'ATR 125', 'Fort 4.0', 'SQ 200')
 
 STORIA_AZIENDA = [
     ('1997', 'Corrado Caon apre <strong>Fullmoto</strong> a Cassano Magnago: vendita, ricambi e soprattutto officina'),
@@ -97,44 +95,43 @@ DYNO_SPECS = [stat('250i', 'Banco Dynojet 250i CE a rulli'),
               stat('Freno', 'A correnti parassite, con cella di carico')]
 
 # --------------------------------------------------------------------------- moto nuove
-brand_fantic = '\n'.join([
-    '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n{{brand:logo-fantic.png|Logo Fantic Motor}}\n</div>\n<!-- /wp:group -->',
-    h2('Fantic', big=False),
-    p('<strong>Concessionari ufficiali dal 2007.</strong> Fantic è un marchio italiano nato nel 1968, conosciuto per '
-      'le moto da fuoristrada e per le scrambler Caballero. Da noi trovi la gamma stradale e le cilindrate per chi '
-      'comincia.'),
-    ul([f'<strong>{m}</strong>' for m in FANTIC_MODELLI]),
-    p_muted('Modelli presenti nel nostro listino ' + verify('2025–26: verificare la gamma attuale') + '.', 'small', '#5c5f66'),
-])
-brand_qj = '\n'.join([
-    '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n'
-    '{{brand:logo-qjmotor.png|Logo QJMotor}}\n'
-    '</div>\n<!-- /wp:group -->',
-    h2('QJMotor', big=False),
-    p('<strong>Concessionari ufficiali dal 2024.</strong> QJMotor è il marchio del gruppo Qianjiang, lo stesso di '
-      'Benelli: moto moderne e ben equipaggiate, dalle 125 per la patente A1 alle naked sportive e alle crossover '
-      'di media cilindrata.'),
-    ul([f'<strong>{m}</strong>' for m in QJ_MODELLI]),
-    p_muted('Modelli presenti nel nostro listino ' + verify('2025–26: verificare la gamma attuale') + '.', 'small', '#5c5f66'),
-])
+# Il catalogo dei modelli è nel tipo di contenuto fm_moto (bacheca → Catalogo moto), mostrato con [fm_catalogo]:
+# dati iniziali in content/catalogo.json (tools/import-catalogo.php), poi si modifica solo dalla bacheca.
+def brand_intro(logo, alt, nome, testo):
+    return '\n'.join([
+        '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n'
+        '{{brand:' + logo + '|' + alt + '}}\n</div>\n<!-- /wp:group -->',
+        h3(nome), p(testo)])
+
 
 write('moto-nuove',
-      lead('Siamo concessionari <strong>Fantic</strong> dal 2007 e <strong>QJMotor</strong> dal 2024. Ti aiutiamo a '
-           'scegliere la moto giusta e la seguiamo anche dopo l’acquisto, nella nostra officina.'),
+      lead('Siamo concessionari <strong>Fantic</strong> dal 2007 e <strong>QJMotor</strong> dal 2024. Qui trovi tutti '
+           'i modelli dei listini 2026 e quali sono già <strong>in sede</strong>, pronti da vedere e da provare: gli altri '
+           'li ordiniamo per te.'),
       '{{img:23858|full|Moto Fantic esposte allo showroom Fullmoto}}',
       SPACER,
-      cols(brand_fantic, brand_qj, wide=True, center=False),
+      cols(brand_intro('logo-fantic.png', 'Logo Fantic Motor', 'Fantic, dal 2007',
+                       'Il marchio italiano nato nel 1968: le scrambler Caballero, le naked Stealth, le nuove sportive '
+                       'Imola, le enduro e le motard dalle 50 alle 125 e la gamma racing da cross ed enduro.'),
+           brand_intro('logo-qjmotor.png', 'Logo QJMotor', 'QJMotor, dal 2024',
+                       'Il marchio del gruppo Qianjiang, lo stesso di Benelli: scooter, crossover, naked, sportive e '
+                       'custom, dalle 125 per la patente A1 alle 900, molte anche in versione A2 da 35 kW.'),
+           wide=True, center=False),
+      SPACER,
+      h2('Il catalogo 2026', big=False),
+      p('Tutti i modelli dei listini Fantic e QJMotor, divisi per categoria. Il bollino indica la disponibilità: '
+        '<strong>in sede</strong> la moto è già in concessionaria, <strong>su ordinazione</strong> la ordiniamo per te, '
+        '<strong>in arrivo</strong> è una novità non ancora consegnata. Per prezzi, colori disponibili e prove chiamaci o '
+        'passa a trovarci.'),
+      '<!-- wp:html -->\n[fm_catalogo]\n<!-- /wp:html -->',
+      btns(btn('/contatti/', 'Chiedi informazioni'),
+           btn('https://dealer.moto.it/fullmoto/Nuovo', 'Le moto in pronta consegna su Moto.it', outline=True)).replace(
+          'href="https://dealer.moto.it/fullmoto/Nuovo"', 'href="https://dealer.moto.it/fullmoto/Nuovo" target="_blank" rel="noreferrer noopener"'),
       SPACER,
       h2('Perché comprarla da noi', big=False),
       grid([stat('Officina', 'Tagliandi e manutenzione della tua moto nuova, nella nostra officina di via Boscaccio.'),
             stat('Ricambi', 'Ricambi e accessori originali e aftermarket per personalizzarla.'),
             stat('Dynojet', 'Se vuoi di più: scarichi, mappature e messa a punto verificate al banco prova.')], n=3, wide=True, minw='15rem'),
-      h2('Le moto disponibili', big=False),
-      p('L’elenco qui sotto è aggiornato in tempo reale dal nostro spazio su Moto.it. Per disponibilità, prove e '
-        'informazioni chiamaci o passa in concessionaria.'),
-      '<!-- wp:html -->\n<div class="fm-embed alignwide"><iframe src="https://dealer.moto.it/fullmoto/Nuovo" title="Moto nuove disponibili da Fullmoto su Moto.it" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>\n<!-- /wp:html -->',
-      btns(btn('https://dealer.moto.it/fullmoto/Nuovo', 'Apri l’elenco su Moto.it')).replace(
-          'href="https://dealer.moto.it/fullmoto/Nuovo"', 'href="https://dealer.moto.it/fullmoto/Nuovo" target="_blank" rel="noreferrer noopener"'),
       SPACER, CTA)
 
 # --------------------------------------------------------------------------- officina

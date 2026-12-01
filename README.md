@@ -47,6 +47,7 @@ docker compose run --rm wpcli plugin list
 python3 -I tools/genera-contenuti.py                                # rigenera alcune pagine (vedi sotto)
 docker compose run --rm wpcli eval-file /tools/import-media.php     # foto → Libreria Media
 docker compose run --rm wpcli eval-file /tools/import-foto-2026.php # 6 foto 2026 della squadra (dal progetto gemello)
+docker compose run --rm wpcli eval-file /tools/import-catalogo.php  # catalogo moto nuove (solo la prima volta, vedi sotto)
 docker compose run --rm wpcli eval-file /tools/build-site.php       # pagine, menu, logo, redirect news
 ```
 
@@ -68,6 +69,31 @@ Entrambi gli script si possono rilanciare: aggiornano, non duplicano.
   **Attenzione:** rilanciandolo sovrascrive le pagine con i file in `tools/content/`;
   dopo aver iniziato a modificarle dall'editor di WordPress non rilanciarlo più
   (o riporta prima le modifiche nei file).
+
+## Catalogo moto nuove (Fantic e QJMotor)
+
+La pagina **Moto nuove** mostra il catalogo con lo shortcode `[fm_catalogo]`: una sezione apribile per
+anno (ora solo **Gamma 2026**), le moto divise per marca e categoria come nei listini, e per ognuna il
+bollino **In sede / Su ordinazione / In arrivo**. Non ci sono prezzi.
+
+**Aggiornare il catalogo (dalla bacheca, senza toccare i file):** menu **Catalogo moto**.
+
+- **Panoramica e disponibilità**: tutte le moto in una tabella. Cambi disponibilità, visibilità sul
+  sito, anno, ordine e nota pubblica (es. «MY 2024, km 0»), poi un solo **Salva modifiche**.
+  Lì si scelgono anche gli **anni mostrati sul sito** (es. `2027, 2026` quando arriverà il listino 2027).
+- **Modifica** (o **Aggiungi moto**): nome, marca, categoria, cilindrata, motore, patente, colori,
+  link alla scheda ufficiale, novità e la foto (riquadro «Foto della moto»). Il campo «Da verificare»
+  è un promemoria: finché è compilato, sul sito compare evidenziato in giallo.
+- **Tutte le moto**: l'elenco classico, con le azioni di gruppo «Segna In sede / Su ordinazione / In arrivo».
+
+Dati iniziali: `tools/content/catalogo.json`, trascritto dai listini al pubblico Fantic (aggiornato al
+05/11/2026, 31 versioni) e QJMotor (in vigore dal 01/11/2026, 26 versioni) fotografati in concessionaria.
+Disponibilità iniziale: le QJMotor evidenziate sul listino e le Fantic in pronta consegna su Moto.it.
+Le foto sono quelle ufficiali di fantic.com e qjmotoritaly.com (`tools/content/catalogo-foto/`, create
+con `python3 -I tools/prepara-foto-catalogo.py`); 7 novità non hanno ancora una foto ufficiale e mostrano
+il logo del marchio. `import-catalogo.php` si può rilanciare: aggiunge le moto nuove del file e completa
+solo i campi vuoti, senza toccare quello che è stato cambiato in bacheca (`… import-catalogo.php reset`
+riporta tutto come nel file).
 
 ## Struttura
 
