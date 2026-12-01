@@ -223,21 +223,60 @@ add_filter( 'render_block', function ( $html ) {
  * Lo stesso vale per le pagine Squadra corse, Collaborazioni racing e Galleria
  * racing (opzione fm_moved_pages).
  * ------------------------------------------------------------------ */
+/*
+ * Indirizzi del vecchio sito che non esistono più (o hanno un nome diverso) → nuova pagina,
+ * con un solo redirect 301 (il vecchio sito usava /index.php/<pagina>/).
+ * Elenco completo dei vecchi indirizzi e verifica: tools/content/vecchi-url.txt, tools/verifica-redirect.sh.
+ */
+function fullmoto_legacy_redirect( $path ) {
+	$local = [
+		'contact-us' => 'contatti/',
+		'accessori'  => 'officina/',
+	];
+	if ( isset( $local[ $path ] ) ) {
+		return home_url( '/' . $local[ $path ] );
+	}
+	// annunci dell'usato del vecchio tema "car dealer" (car-listing, manufacturer, body-type) → moto usate
+	if ( preg_match( '#^(car-listing|manufacturer|body-type)(/|$)#', $path ) ) {
+		return home_url( '/moto-usate/' );
+	}
+	if ( preg_match( '#^author(/|$)#', $path ) ) {
+		return home_url( '/' );
+	}
+	// pagine demo del vecchio tema con l'elenco delle news → news del sito della squadra
+	if ( preg_match( '#^blog-(2|cards-[35]-columns|classic-[12]-columns?)$#', $path ) ) {
+		return fullmoto_sister_url() . 'news/';
+	}
+	return null;
+}
+
 add_action( 'template_redirect', function () {
+	$path  = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	$path  = trim( preg_replace( '#^index\.php/?#', '', $path ), '/' );
+	// prima di tutto: WordPress potrebbe "indovinare" un contenuto a caso (es. body-type/pista → una foto)
+	$local = fullmoto_legacy_redirect( $path );
+	if ( $local ) {
+		wp_redirect( $local, 301 );   // può puntare anche al sito della squadra
+		exit;
+	}
 	if ( ! is_404() && ! is_home() && ! is_category() && ! is_date() ) {
 		return;
 	}
-	$path  = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
-	$path  = preg_replace( '#^index\.php/?#', '', $path );
 	$moved = (array) get_option( 'fm_moved_to_sister', [] );
 	$pages = (array) get_option( 'fm_moved_pages', [] );   // pagina => percorso sul sito della squadra
+	// categorie del vecchio sito → categorie del sito della squadra (che hanno nomi diversi)
+	$cats  = [ 'civ' => 'civ', 'junior-civ' => 'civ-junior', 'civ-ohave-gp-0' => 'civ-junior', 'trofeo-600-mes' => 'civ', 'wss' => 'mondiale', 'gp' => 'mondiale' ];
+	// slug numerici rinominati da WordPress sul sito della squadra (un numero da solo sembra un anno)
+	$renamed = [ '2396' => '2396-2' ];
 	$dest  = null;
 	if ( isset( $pages[ $path ] ) ) {
 		$dest = $pages[ $path ];
 	} elseif ( $path === 'news' || str_starts_with( $path, 'news/' ) || is_home() ) {
 		$dest = 'news/';
 	} elseif ( preg_match( '#^category/([a-z0-9-]+)#', $path, $m ) ) {
-		$dest = 'category/' . $m[1] . '/';
+		$dest = isset( $cats[ $m[1] ] ) ? 'category/' . $cats[ $m[1] ] . '/' : 'news/';
+	} elseif ( isset( $renamed[ $path ] ) ) {
+		$dest = $renamed[ $path ] . '/';
 	} elseif ( in_array( $path, $moved, true ) ) {
 		$dest = $path . '/';
 	} elseif ( preg_match( '#^\d{4}(/\d{2})?$#', $path ) ) {
@@ -248,6 +287,27 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 }, 5 );
+
+/* ------------------------------------------------------------------ *
+ * SEO: titolo personalizzato per pagina (meta _fm_seo_title, da tools/content/pages.json "seo_title"),
+ * sitemap senza l'elenco utenti, avviso se il sito online è nascosto ai motori di ricerca.
+ * ------------------------------------------------------------------ */
+add_filter( 'pre_get_document_title', function ( $title ) {
+	$id = is_front_page() ? (int) get_option( 'page_on_front' ) : ( is_singular() ? get_queried_object_id() : 0 );
+	$seo = $id ? (string) get_post_meta( $id, '_fm_seo_title', true ) : '';
+	return '' !== $seo ? $seo : $title;
+} );
+add_filter( 'wp_sitemaps_add_provider', fn( $provider, $name ) => 'users' === $name ? false : $provider, 10, 2 );
+add_action( 'admin_notices', function () {
+	$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( get_option( 'blog_public' ) || ! current_user_can( 'manage_options' ) || in_array( $host, [ 'localhost', '127.0.0.1' ], true ) || str_ends_with( $host, '.local' ) ) {
+		return;
+	}
+	printf(
+		'<div class="notice notice-error"><p><strong>Il sito è nascosto ai motori di ricerca</strong> (tag «noindex» su tutte le pagine, nessuna sitemap): Google lo toglierà dai risultati. Se il sito è online, togli la spunta in <a href="%s">Impostazioni → Lettura → Visibilità per i motori di ricerca</a>.</p></div>',
+		esc_url( admin_url( 'options-reading.php' ) )
+	);
+} );
 
 /* Nella pagina del singolo articolo la foto in evidenza si ingrandisce al clic come le altre immagini:
    la si rende come blocco immagine, così usa il lightbox di WordPress (theme.json, core/image). */

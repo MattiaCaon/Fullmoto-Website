@@ -4,55 +4,64 @@
   "title": "Home",
   "template": "page-no-title",
   "featured": 1586,
-  "excerpt": "Fullmoto a Cassano Magnago (VA): concessionaria Fantic e QJMotor, usato garantito, officina multimarche, preparazione motori e banco prova Dynojet dal 1997."
+  "excerpt": "Fullmoto a Cassano Magnago (VA): concessionaria Fantic e QJMotor, usato garantito, officina multimarche, preparazione motori e banco prova Dynojet dal 1997.",
+  "seo_title": "Fullmoto – Concessionaria e officina moto a Cassano Magnago (VA)"
  },
  {
   "slug": "moto-nuove",
   "title": "Moto nuove",
   "featured": 23858,
-  "excerpt": "Catalogo 2026 Fantic e QJMotor: tutti i modelli dei listini, con le moto già disponibili in sede a Cassano Magnago. Concessionari Fantic dal 2007 e QJMotor dal 2024."
+  "excerpt": "Catalogo 2026 Fantic e QJMotor: tutti i modelli dei listini, con le moto già disponibili in sede a Cassano Magnago. Concessionari Fantic dal 2007 e QJMotor dal 2024.",
+  "seo_title": "Moto nuove Fantic e QJMotor a Cassano Magnago (VA) – Fullmoto"
  },
  {
   "slug": "moto-usate",
   "title": "Moto usate",
   "featured": 1766,
-  "excerpt": "Usato delle migliori marche, controllato in officina, garantito e finanziabile."
+  "excerpt": "Usato delle migliori marche, controllato in officina, garantito e finanziabile.",
+  "seo_title": "Moto usate garantite a Cassano Magnago (VA) – Fullmoto"
  },
  {
   "slug": "officina",
   "title": "Officina multimarche",
   "featured": 1381,
-  "excerpt": "Manutenzione, riparazioni, diagnosi e gomme per moto e scooter di ogni marca, con la cura di chi lavora anche nelle corse."
+  "excerpt": "Manutenzione, riparazioni, diagnosi e gomme per moto e scooter di ogni marca, con la cura di chi lavora anche nelle corse.",
+  "seo_title": "Officina moto multimarche a Cassano Magnago (VA) – Fullmoto"
  },
  {
   "slug": "sospensioni-moto",
   "title": "Sospensioni",
   "featured": 1567,
-  "excerpt": "Revisione, taratura e assetto di forcelle e ammortizzatori per strada e pista. Centro assistenza autorizzato Öhlins – Andreani Group."
+  "excerpt": "Revisione, taratura e assetto di forcelle e ammortizzatori per strada e pista. Centro assistenza autorizzato Öhlins – Andreani Group.",
+  "seo_title": "Sospensioni moto: revisione e taratura Öhlins – Fullmoto"
  },
  {
   "slug": "preparazioni-motori",
   "title": "Preparazione motori",
   "featured": 1365,
-  "excerpt": "Preparazioni Stock e Superbike, lavorazioni CNC e messa a punto al banco: più prestazioni senza rinunciare all'affidabilità."
+  "excerpt": "Preparazioni Stock e Superbike, lavorazioni CNC e messa a punto al banco: più prestazioni senza rinunciare all'affidabilità.",
+  "seo_title": "Preparazione motori moto a Varese – Fullmoto Cassano Magnago"
  },
  {
   "slug": "banco-prova-dynojet",
   "title": "Banco prova Dynojet",
   "featured": 1624,
-  "excerpt": "Sala prove insonorizzata con banco Dynojet 250i: misura di potenza e coppia, carburazioni e mappature su misura."
+  "excerpt": "Sala prove insonorizzata con banco Dynojet 250i: misura di potenza e coppia, carburazioni e mappature su misura.",
+  "seo_title": "Banco prova Dynojet per moto in provincia di Varese – Fullmoto"
  },
  {
   "slug": "centraline-moto",
   "title": "Centraline e mappature",
   "featured": 1611,
-  "excerpt": "Centraline aggiuntive, racing e originali: programmazione e mappature personalizzate verificate sul banco Dynojet."
+  "excerpt": "Centraline aggiuntive, racing e originali: programmazione e mappature personalizzate verificate sul banco Dynojet.",
+  "seo_title": "Centraline moto e rimappature su banco Dynojet – Fullmoto"
  },
  {
   "slug": "assistenza-in-pista",
   "title": "Assistenza in pista",
   "featured": 1575,
-  "excerpt": "Supporto tecnico e logistico in circuito per piloti privati e team: trasporto moto, messa a punto di ciclistica ed elettronica."
+  "excerpt": "Supporto tecnico e logistico in circuito per piloti privati e team: trasporto moto, messa a punto di ciclistica ed elettronica.",
+  "seo_title": "Assistenza in pista per moto, piloti e team – Fullmoto"
  },
  {
   "slug": "galleria-clienti-privati",
@@ -70,13 +79,15 @@
   "slug": "chi-siamo",
   "title": "Chi siamo",
   "featured": 1379,
-  "excerpt": "Dal 1997 vendita, assistenza e preparazione moto a Cassano Magnago, con il metodo maturato nelle competizioni."
+  "excerpt": "Dal 1997 vendita, assistenza e preparazione moto a Cassano Magnago, con il metodo maturato nelle competizioni.",
+  "seo_title": "Chi siamo – Fullmoto, moto a Cassano Magnago dal 1997"
  },
  {
   "slug": "contatti",
   "title": "Contatti",
   "featured": 1764,
-  "excerpt": "Via Boscaccio 2, Cassano Magnago (VA). Telefono 0331 202471, aperti dal martedì al sabato."
+  "excerpt": "Via Boscaccio 2, Cassano Magnago (VA). Telefono 0331 202471, aperti dal martedì al sabato.",
+  "seo_title": "Contatti e orari – Fullmoto, Cassano Magnago (VA)"
  },
  {
   "slug": "privacy-policy",

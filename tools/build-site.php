@@ -186,6 +186,12 @@ foreach ( $pages as $i => $p ) {
 	if ( ! empty( $p['featured'] ) ) {
 		set_post_thumbnail( $id, fm_new_id( $p['featured'] ) );
 	}
+	// titolo per Google (tag <title>), se diverso dal titolo della pagina: vedi pre_get_document_title nel tema
+	if ( ! empty( $p['seo_title'] ) ) {
+		update_post_meta( $id, '_fm_seo_title', $p['seo_title'] );
+	} else {
+		delete_post_meta( $id, '_fm_seo_title' );
+	}
 	$ids[ $p['slug'] ] = $id;
 }
 $GLOBALS['fm_ids'] = $ids;

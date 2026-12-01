@@ -70,6 +70,53 @@ Entrambi gli script si possono rilanciare: aggiornano, non duplicano.
   dopo aver iniziato a modificarle dall'editor di WordPress non rilanciarlo più
   (o riporta prima le modifiche nei file).
 
+## Messa online su register.it senza perdere posizioni su Google
+
+Il vecchio sito è su `https://www.fullmoto.it` (con www e https) e tutte le sue pagine hanno indirizzi
+`/index.php/<pagina>/`. Il nuovo sito usa `/<pagina>/`: i vecchi indirizzi portano alla pagina nuova con
+**un solo redirect 301** (WordPress per le pagine con lo stesso nome, il tema per quelle rinominate o
+spostate: `fullmoto_legacy_redirect()` e il redirect delle news in `theme/fullmoto/functions.php`).
+Le foto mantengono gli stessi indirizzi (`/wp-content/uploads/AAAA/MM/...`). L'elenco completo dei vecchi
+indirizzi (123 tra pagine, news, categorie, archivi e indirizzi trovati su Google, più 814 foto) è in
+`tools/content/vecchi-url.txt`.
+
+**Prima di cambiare sito**
+
+1. **Stesso indirizzo di prima:** in WordPress *Indirizzo WordPress* e *Indirizzo sito* =
+   `https://www.fullmoto.it` (con www). Portando il database dal locale:
+   `wp search-replace 'http://localhost:8080' 'https://www.fullmoto.it' --all-tables`.
+2. **Una sola versione del dominio:** `http://` e `fullmoto.it` senza www devono portare con un 301 a
+   `https://www.fullmoto.it/` (come oggi). Dal pannello register.it (HTTPS forzato e redirect al www) oppure
+   in cima al `.htaccess`, prima del blocco di WordPress:
+
+   ```apache
+   RewriteEngine On
+   RewriteCond %{HTTPS} off [OR]
+   RewriteCond %{HTTP_HOST} !^www\.fullmoto\.it$ [NC]
+   RewriteRule ^ https://www.fullmoto.it%{REQUEST_URI} [L,R=301]
+   ```
+3. **Visibile ai motori di ricerca:** *Impostazioni → Lettura → Visibilità per i motori di ricerca* senza
+   spunta (opzione `blog_public` = 1). In locale è nascosto apposta: online, con la spunta, ogni pagina
+   avrebbe il tag «noindex» e Google toglierebbe il sito dai risultati (il tema lo segnala in bacheca).
+4. **Permalink** «Nome articolo» (`/%postname%/`), come in locale.
+5. **Sito della squadra online prima o insieme:** 96 vecchi indirizzi (news, categorie, pagine racing)
+   portano lì. Impostare `fm_sister_url` su entrambi i siti con il dominio definitivo e rendere visibile
+   ai motori di ricerca anche quello.
+6. Tenere una copia del vecchio sito finché la verifica qui sotto non è pulita.
+
+**Subito dopo**
+
+7. `tools/verifica-redirect.sh https://www.fullmoto.it` deve chiudere con `errori 0` e nessuna catena
+   (controlla anche che l'hosting gestisca gli indirizzi `/index.php/...`).
+8. **Google Search Console** (proprietà `fullmoto.it`, e una per il dominio della squadra): inviare la
+   sitemap `https://www.fullmoto.it/wp-sitemap.xml`, controllare con *Controllo URL* la home e le pagine
+   principali, e seguire il rapporto *Pagine* per 2–4 settimane. Non serve il «Cambio di indirizzo»: il
+   dominio resta lo stesso. Un po' di movimento nelle posizioni nelle prime settimane è normale.
+9. **Scheda Google Business Profile:** il link al sito resta `https://www.fullmoto.it/`.
+
+Titoli per Google: ogni pagina ha un titolo con le parole che si cercano e la zona (es. «Preparazione
+motori moto a Varese – Fullmoto Cassano Magnago»), nel campo `seo_title` di `tools/content/pages.json`.
+
 ## Catalogo moto nuove (Fantic e QJMotor)
 
 La pagina **Moto nuove** mostra il catalogo con lo shortcode `[fm_catalogo]`: una sezione apribile per
