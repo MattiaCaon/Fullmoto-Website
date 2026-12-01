@@ -233,6 +233,17 @@ function fm_sub( $slug, $label, array $children ) {
 	], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . " -->\n" . implode( "\n", $children ) . "\n<!-- /wp:navigation-submenu -->";
 }
 
+// Voce verso il sito della squadra corse: link esterno (indirizzo fittizio sostituito dal tema), con stile proprio
+function fm_sister_item() {
+	return '<!-- wp:navigation-link ' . wp_json_encode( [
+		'label'     => 'Squadra corse',
+		'url'       => 'https://fm-sister.invalid/',
+		'kind'      => 'custom',
+		'className' => 'fm-nav-racing',
+		'title'     => 'Il sito di Fullmoto Squadra Corse',
+	], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' /-->';
+}
+
 $nav = implode( "\n", [
 	fm_sub( 'moto-nuove', 'Moto', [ fm_link( 'moto-nuove' ), fm_link( 'moto-usate' ) ] ),
 	fm_sub( 'officina', 'Officina', [
@@ -246,6 +257,7 @@ $nav = implode( "\n", [
 	] ),
 	fm_sub( 'chi-siamo', 'Chi siamo', [ fm_link( 'chi-siamo' ), fm_link( 'dicono-di-noi' ) ] ),
 	fm_link( 'contatti' ),
+	fm_sister_item(),
 ] );
 
 $nav_post = get_posts( [ 'post_type' => 'wp_navigation', 'name' => 'menu-principale', 'post_status' => 'any', 'numberposts' => 1 ] );

@@ -197,6 +197,30 @@ Text Domain: fullmoto
 	.wp-block-buttons.fm-header-cta { display: none !important; }
 }
 
+/* Voce "Squadra corse" nel menu principale: porta al sito gemello, quindi è distinta dalle altre
+   (separatore, rosso, freccia ↗; nel menu mobile una riga scura in fondo) */
+.fm-header .wp-block-navigation .fm-nav-racing { padding-left: 1.6rem; border-left: 1px solid var(--wp--preset--color--accent-5); }
+.fm-header .wp-block-navigation .fm-nav-racing > .wp-block-navigation-item__content { color: var(--wp--preset--color--accent-1); }
+.fm-header .wp-block-navigation .fm-nav-racing > .wp-block-navigation-item__content::after { content: " ↗"; }
+.fm-header .wp-block-navigation .fm-nav-racing > .wp-block-navigation-item__content:hover { color: var(--wp--preset--color--accent-6); }
+.fm-header .is-menu-open .wp-block-navigation-item.fm-nav-racing {
+	margin-top: 1.25rem;
+	padding: 0 1rem;
+	box-sizing: border-box;
+	border: 0;
+	border-left: 4px solid var(--wp--preset--color--accent-1);
+	background: var(--wp--preset--color--accent-2) !important;   /* il core forza "transparent !important" sulle voci del menu aperto */
+}
+.fm-header .is-menu-open .fm-nav-racing > .wp-block-navigation-item__content,
+.fm-header .is-menu-open .fm-nav-racing > .wp-block-navigation-item__content:hover { color: var(--wp--preset--color--base); }
+
+/* Con cinque voci il menu orizzontale serve almeno ~860px: sotto si passa al menu a tendina
+   (il core di WordPress lo fa solo sotto i 600px) */
+@media (min-width: 600px) and (max-width: 859px) {
+	.fm-header .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; }
+	.fm-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none; }
+}
+
 .fm-sister-link a::after, a.fm-sister-link::after { content: " ↗"; }
 .fm-sister-link { font-weight: 600; }
 
