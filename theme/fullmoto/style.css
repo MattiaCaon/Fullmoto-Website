@@ -226,6 +226,11 @@ Text Domain: fullmoto
 
 /* Card scure con bordo rosso (piloti, numeri chiave) */
 .fm-rider { position: relative; overflow: hidden; border-left: 4px solid var(--wp--preset--color--accent-1); }
+/* Banco prova: i quattro dati tecnici in box scuri più compatti */
+.fm-specs { gap: var(--wp--preset--spacing--30) !important; }
+.fm-specs > .fm-rider { padding: .75rem 1rem !important; }
+.fm-specs .fm-stat-num { font-size: var(--wp--preset--font-size--x-large) !important; line-height: 1.1; margin: 0; }
+.fm-specs .fm-rider p:not(.fm-stat-num) { font-size: var(--wp--preset--font-size--small); margin-top: .2rem; }
 
 /* Dati da verificare prima della pubblicazione (bozza) */
 mark.fm-verify { background: #fff1b8; color: inherit; padding: 0 .15em; border-radius: 2px; }

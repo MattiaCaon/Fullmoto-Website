@@ -192,6 +192,12 @@ foreach ( $pages as $i => $p ) {
 	} else {
 		delete_post_meta( $id, '_fm_seo_title' );
 	}
+	// estratto nascosto sotto il titolo (resta come descrizione per Google): vedi render_block_core/post-excerpt nel tema
+	if ( ! empty( $p['hide_excerpt'] ) ) {
+		update_post_meta( $id, '_fm_hide_excerpt', 1 );
+	} else {
+		delete_post_meta( $id, '_fm_hide_excerpt' );
+	}
 	$ids[ $p['slug'] ] = $id;
 }
 $GLOBALS['fm_ids'] = $ids;
@@ -201,6 +207,12 @@ $GLOBALS['fm_ids'] = $ids;
 $moved_pages = [ 'squadra-corse' => '', 'collaborazioni-racing' => 'collaborazioni-racing/', 'galleria-racing' => 'galleria/' ];
 update_option( 'fm_moved_pages', $moved_pages, false );
 foreach ( array_keys( $moved_pages ) as $slug ) {
+	foreach ( get_posts( [ 'post_type' => 'page', 'name' => $slug, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ] ) as $pid ) {
+		wp_delete_post( $pid, true );
+	}
+}
+// Pagine tolte dal sito (dicembre 2026): il tema reindirizza i vecchi indirizzi (fullmoto_legacy_redirect)
+foreach ( [ 'assistenza-in-pista', 'galleria-clienti-privati', 'dicono-di-noi' ] as $slug ) {
 	foreach ( get_posts( [ 'post_type' => 'page', 'name' => $slug, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ] ) as $pid ) {
 		wp_delete_post( $pid, true );
 	}
@@ -258,10 +270,8 @@ $nav = implode( "\n", [
 		fm_link( 'preparazioni-motori' ),
 		fm_link( 'banco-prova-dynojet' ),
 		fm_link( 'centraline-moto' ),
-		fm_link( 'assistenza-in-pista' ),
-		fm_link( 'galleria-clienti-privati' ),
 	] ),
-	fm_sub( 'chi-siamo', 'Chi siamo', [ fm_link( 'chi-siamo' ), fm_link( 'dicono-di-noi' ) ] ),
+	fm_link( 'chi-siamo' ),
 	fm_link( 'contatti' ),
 	fm_sister_item(),
 ] );

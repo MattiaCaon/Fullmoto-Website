@@ -39,6 +39,15 @@ add_action( 'after_setup_theme', function () {
 	add_editor_style( 'style.css' );
 } );
 
+/*
+ * Estratto sotto il titolo della pagina: si può nascondere pagina per pagina (meta _fm_hide_excerpt,
+ * da tools/content/pages.json "hide_excerpt") e resta comunque la descrizione per Google.
+ */
+add_filter( 'render_block_core/post-excerpt', function ( $html, $block, $instance ) {
+	$id = $instance->context['postId'] ?? get_the_ID();
+	return ( $id && 'page' === get_post_type( $id ) && get_post_meta( $id, '_fm_hide_excerpt', true ) ) ? '' : $html;
+}, 10, 3 );
+
 /* ------------------------------------------------------------------ *
  * SEO di base: meta description dall'estratto + dati strutturati
  * (se in futuro si installa un plugin SEO, queste si disattivano da sole)
@@ -231,8 +240,12 @@ add_filter( 'render_block', function ( $html ) {
  */
 function fullmoto_legacy_redirect( $path ) {
 	$local = [
-		'contact-us' => 'contatti/',
-		'accessori'  => 'officina/',
+		'contact-us'               => 'contatti/',
+		'accessori'                => 'officina/',
+		// pagine tolte dal sito (dicembre 2026)
+		'assistenza-in-pista'      => 'officina/',
+		'galleria-clienti-privati' => 'officina/',
+		'dicono-di-noi'            => 'chi-siamo/',
 	];
 	if ( isset( $local[ $path ] ) ) {
 		return home_url( '/' . $local[ $path ] );

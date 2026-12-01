@@ -76,16 +76,18 @@ def h2_white(t):
 # --------------------------------------------------------------------------- dati comuni
 
 STORIA_AZIENDA = [
-    ('1997', 'Corrado Caon apre <strong>Fullmoto</strong> a Cassano Magnago: vendita, ricambi e soprattutto officina'),
+    ('1997', 'Corrado Caon e il co-fondatore Massimo Magnani aprono <strong>Fullmoto</strong> a Cassano Magnago: vendita, ricambi e soprattutto officina'),
     ('1999', 'Il primo anno nel Mondiale Supersport 600: le corse diventano il nostro banco di prova'),
-    ('2006', 'Arriva la <strong>sala prove insonorizzata con banco Dynojet 250i</strong>'),
+    ('2006', 'Arriva la <strong>sala prove insonorizzata con banco Dynojet 250i</strong> · Sabrina Besana entra nello staff'),
     ('2007', 'Diventiamo <strong>concessionari Fantic</strong> · nasce Prorace Squadra Corse'),
+    ('2009', 'Vicecampioni italiani nel <strong>CIV Stock 600</strong> con Lamborghini'),
+    ('2010', 'Ancora vicecampioni con Lamborghini, nel <strong>CIV Supersport 600</strong>'),
     ('2013', 'Nel Mondiale Supersport con ParkinGO MV Agusta Corse: primo podio mondiale MV Agusta dopo 37 anni'),
     ('2016', 'Nasce <strong>Fullmoto Squadra Corse</strong>'),
     ('2018', 'Titolo italiano Premoto3 · Corrado miglior responsabile tecnico del CIV'),
     ('2022', 'Tre titoli italiani su tre nel CIV Junior'),
     ('2024', 'Diventiamo <strong>concessionari QJMotor</strong> · la squadra corre in Spagna, nella Moto4 ESBK'),
-    ('2026', 'La squadra debutta nella Moto4 European Cup'),
+    ('2026', 'La squadra debutta nella FIM Moto4 European Cup'),
 ]
 
 
@@ -106,19 +108,19 @@ def brand_intro(logo, alt, nome, testo):
 
 write('moto-nuove',
       lead('Siamo concessionari <strong>Fantic</strong> dal 2007 e <strong>QJMotor</strong> dal 2024. Qui trovi tutti '
-           'i modelli dei listini 2026 e quali sono già <strong>in sede</strong>, pronti da vedere e da provare: gli altri '
+           'i modelli dei listini 2027 e 2026 e quali sono già <strong>in sede</strong>, pronti da vedere e da provare: gli altri '
            'li ordiniamo per te.'),
       '{{img:23858|full|Moto Fantic esposte allo showroom Fullmoto}}',
       SPACER,
       cols(brand_intro('logo-fantic.png', 'Logo Fantic Motor', 'Fantic, dal 2007',
                        'Il marchio italiano nato nel 1968: le scrambler Caballero, le naked Stealth, le nuove sportive '
-                       'Imola, le enduro e le motard dalle 50 alle 125 e la gamma racing da cross ed enduro.'),
+                       'Imola e le motard 50 e 125.'),
            brand_intro('logo-qjmotor.png', 'Logo QJMotor', 'QJMotor, dal 2024',
-                       'Il marchio del gruppo Qianjiang, lo stesso di Benelli: scooter, crossover, naked, sportive e '
+                       'Il marchio del colosso cinese che produce anche Benelli: scooter, crossover, naked, sportive e '
                        'custom, dalle 125 per la patente A1 alle 900, molte anche in versione A2 da 35 kW.'),
            wide=True, center=False),
       SPACER,
-      h2('Il catalogo 2026', big=False),
+      h2('Il catalogo', big=False),
       p('Tutti i modelli dei listini Fantic e QJMotor, divisi per categoria. Il bollino indica la disponibilità: '
         '<strong>in sede</strong> la moto è già in concessionaria, <strong>su ordinazione</strong> la ordiniamo per te, '
         '<strong>in arrivo</strong> è una novità non ancora consegnata. Per prezzi, colori disponibili e prove chiamaci o '
@@ -158,17 +160,12 @@ write('officina',
                  '<strong>Consegna</strong> – ti spieghiamo cosa abbiamo fatto e cosa tenere d’occhio']),
           ]),
            'accent-3'),
-      h2('Tutte le marche', big=False),
-      p('Come concessionari seguiamo le Fantic e le QJMotor che vendiamo, e interveniamo su moto e scooter di tutte le '
-        'principali case, tra cui Aprilia, BMW, Ducati, Honda, Kawasaki, MV Agusta, Piaggio, Peugeot, Suzuki, '
-        'Triumph, Vespa e Yamaha.'),
       h2('Servizi specialistici', big=False),
       grid([card('sospensioni-moto', 1567, 'Sospensioni', 'Revisione e taratura di forcelle e mono, assetto su misura per strada e pista.'),
             card('preparazioni-motori', 1365, 'Preparazione motori', 'Elaborazioni Stock e Superbike e lavorazioni CNC.'),
             card('banco-prova-dynojet', 1624, 'Banco prova Dynojet', 'Potenza e coppia reali, carburazioni e mappature.'),
-            card('centraline-moto', 1611, 'Centraline e mappature', 'Centraline aggiuntive, racing e originali.'),
-            card('assistenza-in-pista', 1575, 'Assistenza in pista', 'Supporto tecnico e logistico in circuito.')],
-           n=3, wide=True, minw='16rem'),
+            card('centraline-moto', 1611, 'Centraline e mappature', 'Centraline aggiuntive, racing e originali.')],
+           n=4, wide=True, minw='14rem'),
       h2('L’officina', big=False),
       '{{gallery:ids=1381,1380,1579,1578|cols=4}}',
       SPACER, CTA)
@@ -178,7 +175,8 @@ write('banco-prova-dynojet',
       lead('Dal 2006 Fullmoto ha una sala prove insonorizzata con banco <strong>Dynojet 250i</strong>: misuriamo '
            'potenza e coppia reali alla ruota e mettiamo a punto benzina e accensione di ogni moto, di serie o '
            'preparata.'),
-      grid(DYNO_SPECS, n=4, wide=True, minw='12rem'),
+      grid(DYNO_SPECS, n=4, wide=True, minw='12rem').replace('{"align":"wide",', '{"align":"wide","className":"fm-specs",', 1)
+          .replace('<div class="wp-block-group alignwide"', '<div class="wp-block-group alignwide fm-specs"', 1),
       SPACER,
       cols('\n'.join([
           h2('Cosa facciamo al banco', big=False),
@@ -197,9 +195,6 @@ write('banco-prova-dynojet',
                  '<strong>Risultato</strong> – ti mostriamo il confronto tra le curve prima e dopo']),
           ]),
            'accent-3'),
-      h2('Dalla pista alla strada', big=False),
-      p('È lo stesso banco su cui mettiamo a punto i motori per i piloti e per la nostra squadra corse, dalla '
-        'Supersport 600 alla Premoto3: chi porta qui la propria moto stradale usa lo stesso metodo.'),
       h2('Alcuni grafici dal nostro banco', big=False),
       p('Curve di potenza e coppia di moto preparate e mappate da noi.'),
       '{{gallery:ids=1623,1624,1625,1626,1627,1628,1629,1630,1631,1632,1633,1634|cols=3|caps=BMW R 1200 GS con kit;BMW S 1000 R;Honda CBR 600 RR 2006–2014 con kit;Ducati Hypermotard 1100 con kit;Kawasaki ZX-10R 2011–2015 kit Stock;Suzuki GSX-R 1000 K5 con kit;MV Agusta F3 675 con kit;Yamaha R6 2006 con kit;Yamaha R6 2008–2014 kit Supersport;Yamaha R6 2005 con kit;Triumph Street Triple con kit;Yamaha T-Max 500 con kit}}',
@@ -209,7 +204,7 @@ write('banco-prova-dynojet',
 write('chi-siamo',
       cols('\n'.join([
           h2('La nostra storia', big=False),
-          p('Fullmoto nasce nel 1997 dalla passione per le due ruote di Corrado Caon. Fin dall’inizio l’attività unisce '
+          p('Fullmoto nasce nel 1997 dalla passione per le due ruote di Corrado Caon e del co-fondatore Massimo Magnani. Fin dall’inizio l’attività unisce '
             'la vendita di moto nuove e usate e di ricambi e accessori, originali e aftermarket, ma il cuore '
             'dell’azienda è sempre stato l’officina.'),
           p('In poco tempo l’officina diventa un punto di riferimento per moto di ogni tipo, dalla turistica alla '
@@ -234,11 +229,6 @@ write('chi-siamo',
       h2('Il nostro staff', big=False),
       p('Corrado, Sabrina, Enzo ed Emanuela ti aspettano in via Boscaccio 2 a Cassano Magnago, per un consiglio '
         'sull’acquisto o per prendersi cura della tua moto.'),
-      h2('Ricambi e accessori', big=False),
-      p('Oltre ai ricambi originali trattiamo accessori e componenti aftermarket di marchi come Akrapovič, Arrow, MIVV, '
-        'Brembo, Braking, Rizoma, Accossato e Fuchs Silkolene, insieme a caschi e abbigliamento tecnico.'),
-      h2('Lo showroom e l’officina', big=False),
-      '{{gallery:ids=1379,1766,1765,2287,1578,2360,2359,1380,1579,1381,2358,2289|cols=4}}',
       SPACER, CTA)
 
 # --------------------------------------------------------------------------- home
@@ -268,7 +258,7 @@ marche = band('\n'.join([
         '<!-- wp:group {"className":"fm-brand-logo","layout":{"type":"default"}} -->\n<div class="wp-block-group fm-brand-logo">\n'
         '{{brand:logo-qjmotor.png|Logo QJMotor}}\n</div>\n<!-- /wp:group -->',
         h3('QJMotor, dal 2024'),
-        p('Il marchio del gruppo Qianjiang, lo stesso di Benelli: naked, sportive e crossover, dalla 125 alla 900.')]),
+        p('Il marchio del colosso cinese che produce anche Benelli: naked, sportive e crossover, dalla 125 alla 900.')]),
          '\n'.join([
         '{{img:1766|large|Moto usate esposte nello showroom Fullmoto}}',
         h3('Usato garantito'),
@@ -299,9 +289,8 @@ squadra = cover(('26', 'misano-5836'), '\n'.join([
     p_muted('Ogni weekend di gara è un banco di prova anche per l’officina. Quello che impariamo in pista lo ritrovi '
             'sulla tua moto:', None, '#e2e3e7'),
     ul(['<strong>Motori</strong> preparati e provati al banco Dynojet come quelli della squadra',
-        '<strong>Sospensioni</strong> messe a punto con il metodo che usiamo tra un turno e l’altro',
-        '<strong>Assistenza in pista</strong> nei tuoi track day, con la stessa cura del nostro box']),
-    btns(btn(SISTER, 'Il sito della squadra'), btn('/assistenza-in-pista/', 'Assistenza in pista', outline=True, white=True))]))
+        '<strong>Sospensioni</strong> messe a punto con il metodo che usiamo tra un turno e l’altro']),
+    btns(btn(SISTER, 'Il sito della squadra'))]))
 
 # 1) "Moto nuove e usate" -> marchi; 2) cover squadra + news -> dyno, storia, squadra
 section('<p class="fm-eyebrow">Concessionaria</p>', '<!-- /wp:group -->\n\n<!-- wp:cover', marche + '\n\n<!-- wp:cover',

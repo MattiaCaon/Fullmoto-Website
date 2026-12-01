@@ -202,7 +202,8 @@ Dettagli nel README di quel progetto.
 Tutto quello che riguarda la squadra (palmarès, collaborazioni 1999–2016, gallerie racing, news) sta
 solo sul sito della squadra: qui le pagine `squadra-corse`, `collaborazioni-racing` e `galleria-racing`
 vengono eliminate da `build-site.php` e il tema reindirizza i vecchi indirizzi (opzione `fm_moved_pages`).
-Restano qui «I nostri clienti in pista» (menu Officina) e «Rassegna stampa» (menu Chi siamo).
+Da dicembre 2026 sono state tolte anche «Assistenza in pista», «I nostri clienti in pista» e «Rassegna stampa»:
+`build-site.php` le elimina e il tema reindirizza i vecchi indirizzi a Officina e Chi siamo (`fullmoto_legacy_redirect()`).
 
 ## 4. Pubblicazione (quando il sito è pronto)
 

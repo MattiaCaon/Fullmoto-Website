@@ -11,8 +11,9 @@
   "slug": "moto-nuove",
   "title": "Moto nuove",
   "featured": 23858,
-  "excerpt": "Catalogo 2026 Fantic e QJMotor: tutti i modelli dei listini, con le moto già disponibili in sede a Cassano Magnago. Concessionari Fantic dal 2007 e QJMotor dal 2024.",
-  "seo_title": "Moto nuove Fantic e QJMotor a Cassano Magnago (VA) – Fullmoto"
+  "excerpt": "Catalogo Fantic 2027 e Fantic e QJMotor 2026: i modelli dei listini, con le moto già disponibili in sede a Cassano Magnago. Concessionari Fantic dal 2007 e QJMotor dal 2024.",
+  "seo_title": "Moto nuove Fantic e QJMotor a Cassano Magnago (VA) – Fullmoto",
+  "hide_excerpt": true
  },
  {
   "slug": "moto-usate",
@@ -32,8 +33,8 @@
   "slug": "sospensioni-moto",
   "title": "Sospensioni",
   "featured": 1567,
-  "excerpt": "Revisione, taratura e assetto di forcelle e ammortizzatori per strada e pista. Centro assistenza autorizzato Öhlins – Andreani Group.",
-  "seo_title": "Sospensioni moto: revisione e taratura Öhlins – Fullmoto"
+  "excerpt": "Revisione, taratura e assetto di forcelle e ammortizzatori per strada e pista. Centro assistenza ufficiale Öhlins – Andreani Group e Bitubo.",
+  "seo_title": "Sospensioni moto: revisione e taratura Öhlins e Bitubo – Fullmoto"
  },
  {
   "slug": "preparazioni-motori",
@@ -55,25 +56,6 @@
   "featured": 1611,
   "excerpt": "Centraline aggiuntive, racing e originali: programmazione e mappature personalizzate verificate sul banco Dynojet.",
   "seo_title": "Centraline moto e rimappature su banco Dynojet – Fullmoto"
- },
- {
-  "slug": "assistenza-in-pista",
-  "title": "Assistenza in pista",
-  "featured": 1575,
-  "excerpt": "Supporto tecnico e logistico in circuito per piloti privati e team: trasporto moto, messa a punto di ciclistica ed elettronica.",
-  "seo_title": "Assistenza in pista per moto, piloti e team – Fullmoto"
- },
- {
-  "slug": "galleria-clienti-privati",
-  "title": "I nostri clienti in pista",
-  "featured": 1658,
-  "excerpt": "Le moto dei nostri clienti in circuito. Mandaci la tua foto: la pubblichiamo volentieri."
- },
- {
-  "slug": "dicono-di-noi",
-  "title": "Rassegna stampa",
-  "featured": 1642,
-  "excerpt": "Articoli e servizi dedicati a Fullmoto e alla sua squadra corse."
  },
  {
   "slug": "chi-siamo",
