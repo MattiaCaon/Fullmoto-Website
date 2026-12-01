@@ -134,8 +134,13 @@ link a un originale porta alla copia usata (redirect nel tema). Dopo un nuovo `i
 
 ```bash
 python3 -I tools/prepara-pacchetti.py   # ../consegna/pacchetti-register: database, zip, LEGGIMI.txt, CREDENZIALI.txt
-python3 -I tools/crea-anteprima.py      # ../consegna/anteprima-fullmoto.zip: i due siti da aprire nel browser
+tools/anteprima.sh                      # ../consegna/anteprima-fullmoto-AAAA-MM-GG.zip: i due siti da aprire nel browser
 ```
+
+`tools/anteprima.sh` è il comando unico per l'anteprima da condividere: fotografa i siti **come sono ora**
+(pagine, foto, catalogo e modifiche fatte in bacheca), avvia da solo i container spenti, aspetta che i siti
+rispondano, crea lo zip con la data nel nome e rispegne quello che ha acceso. Si può indicare un'altra
+cartella di uscita: `tools/anteprima.sh ~/Scrivania`. Usa `tools/crea-anteprima.py`.
 
 `prepara-pacchetti.py` (opzioni `--sito` e `--squadra` per gli indirizzi definitivi) esporta i due database con
 gli indirizzi online, visibili ai motori di ricerca e con un amministratore nuovo (password casuale in

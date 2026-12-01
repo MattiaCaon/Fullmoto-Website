@@ -15,6 +15,7 @@ Poi crea anteprima-fullmoto.zip. Adattamenti necessari per i file aperti dal dis
 import argparse
 import base64
 import collections
+import datetime
 import os
 import posixpath
 import re
@@ -194,6 +195,10 @@ class Anteprima:
             f.write(html)
 
     def run(self):
+        for nome, base in SITI.items():   # senza i siti locali avviati l'anteprima sarebbe vuota
+            _, ctype, data = self.fetch(base + '/')
+            if ctype != 'text/html':
+                sys.exit(f'errore: il sito {nome} ({base}) non risponde: avvia i container (docker compose up -d)')
         for base in SITI.values():
             self.viste.add(base + '/')
             self.pagine.append(base + '/')
@@ -216,7 +221,7 @@ main{{max-width:34rem;padding:2rem}}h1{{font-style:italic;text-transform:upperca
 ul{{list-style:none;padding:0;display:grid;gap:1rem;margin:1.5rem 0}}a{{display:block;padding:1.1rem 1.3rem;border-radius:8px;background:#fff;color:#141414;text-decoration:none;border-left:6px solid #c8102e}}
 a:hover{{background:#f3f3f1}}a span{{display:block;color:#5c5f66;font-size:.9rem;margin-top:.2rem}}small{{color:#9a9ba1}}
 </style></head><body><main><h1>Anteprima Fullmoto</h1>
-<p>Versione di prova dei due nuovi siti, da guardare nel browser: non serve internet né un programma.
+<p>Versione di prova dei due nuovi siti, aggiornata al {datetime.date.today():%d/%m/%Y}, da guardare nel browser: non serve internet né un programma.
 I link tra le pagine e tra i due siti funzionano come online.</p><ul>{righe}</ul>
 <small>Nell'anteprima non funzionano solo le parti che richiedono il server (bacheca, ricerca). Le foto delle gallerie si aprono in una nuova scheda.</small>
 </main></body></html>"""
