@@ -117,6 +117,37 @@ indirizzi (123 tra pagine, news, categorie, archivi e indirizzi trovati su Googl
 Titoli per Google: ogni pagina ha un titolo con le parole che si cercano e la zona (es. «Preparazione
 motori moto a Varese – Fullmoto Cassano Magnago»), nel campo `seo_title` di `tools/content/pages.json`.
 
+## Foto del sito (dalla bacheca)
+
+Menu **Foto del sito**: tutte le foto delle pagine, pagina per pagina e sezione per sezione (immagini,
+gallerie, foto di sfondo, immagine in evidenza), più logo e icona del sito. Clic sulla foto o **Cambia foto**
+→ si sceglie (o si carica) la foto nuova dalla libreria, si corregge il testo alternativo e si salva: cambia
+solo quel punto della pagina. Ogni salvataggio crea una revisione (Modifica pagina → Revisioni per tornare
+indietro). Codice: `theme/fullmoto/inc/foto.php` (uguale nel tema della squadra).
+Le foto del catalogo moto si cambiano dalla scheda di ogni moto (Catalogo moto → Modifica).
+
+**Originali eliminati:** `tools/rimuovi-originali.php` toglie gli originali a piena risoluzione delle foto che
+WordPress ha ridimensionato o raddrizzato (`-scaled`, `-rotated`): il sito non li usa (–370 MB). Un vecchio
+link a un originale porta alla copia usata (redirect nel tema). Dopo un nuovo `import-media.php` va rilanciato.
+
+## Pacchetti per register.it e anteprima
+
+```bash
+python3 -I tools/prepara-pacchetti.py   # ../consegna/pacchetti-register: database, zip, LEGGIMI.txt, CREDENZIALI.txt
+python3 -I tools/crea-anteprima.py      # ../consegna/anteprima-fullmoto.zip: i due siti da aprire nel browser
+```
+
+`prepara-pacchetti.py` (opzioni `--sito` e `--squadra` per gli indirizzi definitivi) esporta i due database con
+gli indirizzi online, visibili ai motori di ricerca e con un amministratore nuovo (password casuale in
+`CREDENZIALI.txt`), poi ripristina i database locali. Gli zip contengono WordPress, tema, traduzioni,
+`wp-config.php` da completare con i dati del database e `.htaccess` (https, www, redirect); le foto sono in zip
+da ~200 MB. Istruzioni passo passo per cPanel in `LEGGIMI.txt`. La cartella `consegna/` è fuori da git
+(contiene le credenziali): non va condivisa, tranne l'anteprima.
+
+`crea-anteprima.py` visita tutte le pagine dei due siti locali e le salva come file statici con link relativi:
+si estrae lo zip e si apre `APRI-QUI.html` (nessun server, nessuna connessione). Nell'anteprima le foto delle
+gallerie si aprono in una nuova scheda invece che nel riquadro ingrandito.
+
 ## Catalogo moto nuove (Fantic e QJMotor)
 
 La pagina **Moto nuove** mostra il catalogo con lo shortcode `[fm_catalogo]`: una sezione apribile per

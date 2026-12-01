@@ -26,7 +26,8 @@ function fullmoto_business() {
 	];
 }
 
-require_once __DIR__ . '/inc/catalogo.php';   // catalogo moto nuove (Fantic, QJMotor), modificabile dalla bacheca
+require_once __DIR__ . '/inc/catalogo.php';
+require_once __DIR__ . '/inc/foto.php';       // bacheca → Foto del sito: sostituire le foto delle pagine   // catalogo moto nuove (Fantic, QJMotor), modificabile dalla bacheca
 
 /* ------------------------------------------------------------------ *
  * Stili
@@ -341,3 +342,25 @@ add_filter( 'render_block_core/table', function ( $html ) {
 	}, $body[0] ), $html );
 	return preg_replace( '#<figure class="wp-block-table#', '<figure class="wp-block-table fm-table-stack', $html, 1 );
 } );
+
+/* ------------------------------------------------------------------ *
+ * Foto: gli originali a piena risoluzione delle foto ridimensionate sono stati eliminati
+ * (tools/rimuovi-originali.php). Un vecchio link diretto all'originale porta alla copia "-scaled".
+ * ------------------------------------------------------------------ */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+	if ( ! preg_match( '#/wp-content/uploads/(\d{4}/\d{2}/[^/]+?)\.(jpe?g|png|webp)$#i', $path, $m ) || preg_match( '#-(scaled|rotated)$#', $m[1] ) ) {
+		return;
+	}
+	$up = wp_get_upload_dir();
+	foreach ( [ '-scaled', '-rotated' ] as $suffix ) {   // copia ridimensionata o raddrizzata da WordPress
+		$rel = $m[1] . $suffix . '.' . $m[2];
+		if ( file_exists( $up['basedir'] . '/' . rawurldecode( $rel ) ) ) {
+			wp_safe_redirect( $up['baseurl'] . '/' . $rel, 301 );
+			exit;
+		}
+	}
+}, 4 );
