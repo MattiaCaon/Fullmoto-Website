@@ -39,7 +39,7 @@ foreach ( $data['moto'] as $m ) {
 		$id = wp_insert_post( wp_slash( [
 			'ID'          => $id,
 			'post_type'   => FM_MOTO,
-			'post_status' => 'publish',
+			'post_status' => ( false === ( $m['visibile'] ?? true ) ) ? 'draft' : 'publish',   // "visibile": false = nascosta (bozza)
 			'post_title'  => $m['nome'],
 			'post_name'   => $m['slug'],
 			'menu_order'  => (int) $m['ordine'],

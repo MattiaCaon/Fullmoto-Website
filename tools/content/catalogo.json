@@ -1,5 +1,5 @@
 {
- "_info": "Catalogo moto 2026: semi per tools/import-catalogo.php. Fonti: listino Fantic al pubblico Italia aggiornato al 05/11/2026 e listino QJMotor in vigore dal 01/11/2026 (foto della concessionaria); foto e link dai siti ufficiali fantic.com e qjmotoritaly.com. Lo stato iniziale (in_sede/su_ordinazione/in_arrivo) viene applicato solo alla prima importazione.",
+ "_info": "Catalogo moto 2026 e 2027: semi per tools/import-catalogo.php. Fonti 2026: listino Fantic al pubblico Italia aggiornato al 05/11/2026 e listino QJMotor in vigore dal 01/11/2026 (foto della concessionaria); foto e link dai siti ufficiali fantic.com e qjmotoritaly.com. Fonte 2027: «Fantic 2027 Model Range» (PDF, solo Fantic): modelli e foto dal PDF, dati tecnici e link dai modelli 2026 equivalenti. Motocross ed enduro (Fantic Enduro e Fantic Racing 2026, Motocross/Enduro/Trail 2027) non sono mostrati: \"visibile\": false = bozza. Lo stato iniziale (in_sede/su_ordinazione/in_arrivo) viene applicato solo alla prima importazione.",
  "moto": [
   {
    "marca": "fantic",
@@ -92,7 +92,8 @@
    "slug": "fantic-xe-50-enduro-competition",
    "anno": 2026,
    "ordine": 50,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/5177a83e348840df89aff5bc4092dd15.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/5177a83e348840df89aff5bc4092dd15.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -111,7 +112,8 @@
    "slug": "fantic-xe-50-enduro-performance",
    "anno": 2026,
    "ordine": 60,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/40467cf844fd413287a579b2f97e538a.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/40467cf844fd413287a579b2f97e538a.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -130,7 +132,8 @@
    "slug": "fantic-xef-125-enduro-competition",
    "anno": 2026,
    "ordine": 70,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/b0d4d99f9a844d4a9866be7ca5b42800.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/b0d4d99f9a844d4a9866be7ca5b42800.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -149,7 +152,8 @@
    "slug": "fantic-xef-125-enduro-performance",
    "anno": 2026,
    "ordine": 80,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/984f5e026583465787867fe97c8db6b5.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/984f5e026583465787867fe97c8db6b5.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -433,7 +437,8 @@
    "slug": "fantic-xx-125-2t-cross",
    "anno": 2026,
    "ordine": 230,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/7b566adac57a4b5dbfd74d4f768e6fdb.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/7b566adac57a4b5dbfd74d4f768e6fdb.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -452,7 +457,8 @@
    "slug": "fantic-xx-250-2t-cross",
    "anno": 2026,
    "ordine": 240,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/a443daf0f42b416ca1dffa9f0390c60c.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/a443daf0f42b416ca1dffa9f0390c60c.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -470,7 +476,8 @@
    "verifica": "",
    "slug": "fantic-xxf-250-4t-cross",
    "anno": 2026,
-   "ordine": 250
+   "ordine": 250,
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -489,7 +496,8 @@
    "slug": "fantic-xxf-450-4t-cross",
    "anno": 2026,
    "ordine": 260,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/e7eca18be08d4cb0b2ad1bd4d446de4a.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/e7eca18be08d4cb0b2ad1bd4d446de4a.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -508,7 +516,8 @@
    "slug": "fantic-xe-125-2t-enduro",
    "anno": 2026,
    "ordine": 270,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/38de0273805f48d29821e51fbd21e3af.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/38de0273805f48d29821e51fbd21e3af.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -527,7 +536,8 @@
    "slug": "fantic-xe-300-2t-enduro",
    "anno": 2026,
    "ordine": 280,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/097c67e193bd4867928566f6fdeea887.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/097c67e193bd4867928566f6fdeea887.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -546,7 +556,8 @@
    "slug": "fantic-xef-250-4t-enduro",
    "anno": 2026,
    "ordine": 290,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/d847aef3a2ee498b924c8a5cadff9596.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/d847aef3a2ee498b924c8a5cadff9596.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -565,7 +576,8 @@
    "slug": "fantic-xef-310-4t-enduro",
    "anno": 2026,
    "ordine": 300,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/1cb4d1a6bfc24ab699abcf6d9042eb62.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/1cb4d1a6bfc24ab699abcf6d9042eb62.jpg",
+   "visibile": false
   },
   {
    "marca": "fantic",
@@ -584,7 +596,8 @@
    "slug": "fantic-xef-450-4t-enduro",
    "anno": 2026,
    "ordine": 310,
-   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/ef32185b06764f079211ae7e776fff3d.jpg"
+   "foto_fonte": "https://www.fantic.com/Uploads/Veicoli/ef32185b06764f079211ae7e776fff3d.jpg",
+   "visibile": false
   },
   {
    "marca": "qjmotor",
@@ -1076,6 +1089,272 @@
    "anno": 2026,
    "ordine": 570,
    "foto_fonte": "https://omo-oss-image1.thefastimg.com/portal-saas/pg2025040310265393425/cms/image/f01e529d-dc18-4b96-93e0-033783004b5b.png?vf=B7gH3s"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Stealth 125",
+   "categoria": "Street",
+   "cc": 125,
+   "tempi": "4T",
+   "colori": "Rosso/Giallo, Nero/Giallo, Bianco/Rosso",
+   "patente": "A1",
+   "link": "https://fantic.com/it-it/moto/street/stealth-125-racing-white_7pucr",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-stealth-125",
+   "anno": 2027,
+   "ordine": 10,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Stealth 500",
+   "categoria": "Street",
+   "cc": 500,
+   "tempi": "4T",
+   "colori": "Rosso/Giallo, Nero/Giallo, Bianco/Rosso",
+   "patente": "A2",
+   "link": "https://fantic.com/it-it/moto/street/stealth-500-racing-white_187lf",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-stealth-500",
+   "anno": 2027,
+   "ordine": 20,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Imola 125",
+   "categoria": "Street",
+   "cc": 125,
+   "tempi": "4T",
+   "colori": "Bianco/Rosso, Nero/Rosso",
+   "patente": "A1",
+   "link": "",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": true,
+   "nota": "Nelle concessionarie da maggio 2027",
+   "verifica": "",
+   "slug": "fantic-2027-imola-125",
+   "anno": 2027,
+   "ordine": 30,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Imola 500",
+   "categoria": "Street",
+   "cc": 500,
+   "tempi": "4T",
+   "colori": "Bianco/Rosso, Nero/Rosso",
+   "patente": "A2",
+   "link": "",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": true,
+   "nota": "Nelle concessionarie da maggio 2027",
+   "verifica": "",
+   "slug": "fantic-2027-imola-500",
+   "anno": 2027,
+   "ordine": 40,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "XM 50 Motard",
+   "categoria": "Motard",
+   "cc": 50,
+   "tempi": "2T",
+   "colori": "Bianco/Rosso, Nero/Giallo",
+   "patente": "AM",
+   "link": "https://fantic.com/it-it/moto/motard/xm-50-performance_54pe6",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-xm-50-motard",
+   "anno": 2027,
+   "ordine": 50,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "XMF 125 Motard",
+   "categoria": "Motard",
+   "cc": 125,
+   "tempi": "4T",
+   "colori": "Bianco/Rosso, Nero/Giallo",
+   "patente": "A1",
+   "link": "https://fantic.com/it-it/moto/motard/xmf-125-performance_k8xhv",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-xmf-125-motard",
+   "anno": 2027,
+   "ordine": 60,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Caballero 125 Scrambler",
+   "categoria": "Caballero",
+   "cc": 125,
+   "tempi": "4T",
+   "colori": "Rosso, Bianco",
+   "patente": "A1",
+   "link": "https://fantic.com/it-it/moto/caballero/scrambler-125_5p1ty",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-caballero-125-scrambler",
+   "anno": 2027,
+   "ordine": 70,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Caballero 125 Deluxe",
+   "categoria": "Caballero",
+   "cc": 125,
+   "tempi": "4T",
+   "colori": "Grigio",
+   "patente": "A1",
+   "link": "https://fantic.com/it-it/moto/caballero/deluxe-125-_563mw",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-caballero-125-deluxe",
+   "anno": 2027,
+   "ordine": 80,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Caballero 125 Rally",
+   "categoria": "Caballero",
+   "cc": 125,
+   "tempi": "4T",
+   "colori": "Sabbia, Rosso",
+   "patente": "A1",
+   "link": "https://fantic.com/it-it/moto/caballero/rally-125-_01f51",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-caballero-125-rally",
+   "anno": 2027,
+   "ordine": 90,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Caballero 500 Scrambler",
+   "categoria": "Caballero",
+   "cc": 500,
+   "tempi": "4T",
+   "colori": "Rosso, Blu, Bianco",
+   "patente": "A2",
+   "link": "https://fantic.com/it-it/moto/caballero/scrambler-500-_45ki4",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-caballero-500-scrambler",
+   "anno": 2027,
+   "ordine": 100,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Caballero 500 Deluxe",
+   "categoria": "Caballero",
+   "cc": 500,
+   "tempi": "4T",
+   "colori": "Grigio, Bronzo",
+   "patente": "A2",
+   "link": "https://fantic.com/it-it/moto/caballero/deluxe-500-_x0632",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-caballero-500-deluxe",
+   "anno": 2027,
+   "ordine": 110,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Caballero 500 Rally",
+   "categoria": "Caballero",
+   "cc": 500,
+   "tempi": "4T",
+   "colori": "Sabbia, Verde, Rosso",
+   "patente": "A2",
+   "link": "https://fantic.com/it-it/moto/caballero/rally-500-_2j8x4",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-caballero-500-rally",
+   "anno": 2027,
+   "ordine": 120,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Caballero 500 Supermoto",
+   "categoria": "Caballero",
+   "cc": 500,
+   "tempi": "4T",
+   "colori": "Bianco/Rosso",
+   "patente": "A2",
+   "link": "",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": true,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-caballero-500-supermoto",
+   "anno": 2027,
+   "ordine": 130,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
+  },
+  {
+   "marca": "fantic",
+   "nome": "Caballero 700 Scrambler",
+   "categoria": "Caballero",
+   "cc": 700,
+   "tempi": "4T",
+   "colori": "Rosso, Blu, Bianco",
+   "patente": "A",
+   "link": "https://fantic.com/it-it/moto/caballero/scrambler-700_6i8ie",
+   "foto": "",
+   "stato": "su_ordinazione",
+   "novita": false,
+   "nota": "",
+   "verifica": "",
+   "slug": "fantic-2027-caballero-700-scrambler",
+   "anno": 2027,
+   "ordine": 140,
+   "foto_fonte": "Fantic 2027 Model Range (PDF)"
   }
  ]
 }

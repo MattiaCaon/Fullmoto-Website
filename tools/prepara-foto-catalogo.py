@@ -6,7 +6,8 @@ Uso:  python3 -I tools/prepara-foto-catalogo.py [--forza]   (dalla cartella del 
 Legge tools/content/catalogo.json. Per ogni moto il campo "foto" è:
   - un indirizzo d'immagine (Fantic: https://www.fantic.com/Uploads/Veicoli/<hash>.jpg);
   - "og": l'immagine principale (og:image) della pagina ufficiale indicata in "link" (QJMotor);
-  - vuoto: nessuna foto ufficiale disponibile (sul sito compare il segnaposto del marchio).
+  - vuoto: nessuna foto da scaricare (se c'è già il file, es. le foto 2027 estratte dal PDF «Fantic 2027
+    Model Range», resta quello; altrimenti sul sito compare il segnaposto del marchio).
 Salva tools/content/catalogo-foto/<slug>.jpg (max 1200 px, fondo bianco) e scrive in "foto_fonte"
 l'indirizzo effettivamente usato. Le foto già presenti non vengono riscaricate (salvo --forza).
 """
@@ -66,7 +67,8 @@ def main():
     for m in data['moto']:
         path = os.path.join(OUT, m['slug'] + '.jpg')
         if not m.get('foto'):
-            m.pop('foto_fonte', None)
+            if not os.path.exists(path) or str(m.get('foto_fonte', '')).startswith('http'):
+                m.pop('foto_fonte', None)   # tiene le fonti non scaricabili (es. foto 2027 estratte dal PDF Fantic)
             none += 1
             continue
         if os.path.exists(path) and not forza:

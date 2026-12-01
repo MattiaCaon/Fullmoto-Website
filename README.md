@@ -156,8 +156,10 @@ gallerie si aprono in una nuova scheda invece che nel riquadro ingrandito.
 ## Catalogo moto nuove (Fantic e QJMotor)
 
 La pagina **Moto nuove** mostra il catalogo con lo shortcode `[fm_catalogo]`: una sezione apribile per
-anno (ora solo **Gamma 2026**), le moto divise per marca e categoria come nei listini, e per ognuna il
-bollino **In sede / Su ordinazione / In arrivo**. Non ci sono prezzi.
+anno (ora **Gamma 2027**, aperta, solo Fantic, e **Gamma 2026**, Fantic e QJMotor), le moto divise per marca
+e categoria come nei listini, e per ognuna il bollino **In sede / Su ordinazione / In arrivo**. Non ci sono prezzi.
+Motocross ed enduro non sono mostrati: le 13 Fantic 2026 «Enduro» e «Fantic Racing» sono nascoste (bozze, si
+riattivano con la spunta «Visibile» in Panoramica) e nel 2027 non sono state inserite Motocross, Enduro e Trail.
 
 **Aggiornare il catalogo (dalla bacheca, senza toccare i file):** menu **Catalogo moto**.
 
@@ -174,7 +176,10 @@ Dati iniziali: `tools/content/catalogo.json`, trascritto dai listini al pubblico
 Disponibilità iniziale: le QJMotor evidenziate sul listino e le Fantic in pronta consegna su Moto.it.
 Le foto sono quelle ufficiali di fantic.com e qjmotoritaly.com (`tools/content/catalogo-foto/`, create
 con `python3 -I tools/prepara-foto-catalogo.py`); 7 novità non hanno ancora una foto ufficiale e mostrano
-il logo del marchio. `import-catalogo.php` si può rilanciare: aggiunge le moto nuove del file e completa
+il logo del marchio. **Gamma 2027** (14 moto, slug `fantic-2027-…`): modelli e foto dal PDF «Fantic 2027
+Model Range» (foto estratte dal PDF, `foto_fonte` lo indica); cilindrata, patente, colori e link sono quelli
+del modello 2026 equivalente, tutte «Su ordinazione». Nel JSON `"visibile": false` = moto nascosta (bozza).
+`import-catalogo.php` si può rilanciare: aggiunge le moto nuove del file e completa
 solo i campi vuoti, senza toccare quello che è stato cambiato in bacheca (`… import-catalogo.php reset`
 riporta tutto come nel file).
 
